@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 23:29:39 +0000
+Subject: [PATCH] muOS: find all graphics functions on the A133's driver
+
+SDL/A133EGLProc.c, from https://github.com/MustardOS/roux (GPL v3).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XSVuF4moPM8WLu1hisb3QK
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 4ef444a..3783683 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1048,6 +1048,7 @@ else()
+ 		SDL/SDLMain.cpp
+ 		SDL/SDLUtil.cpp
+ 		SDL/SDLGLGraphicsContext.cpp
++		SDL/A133EGLProc.c
+ 	)
+ 	if(SDL_TTF_LIB_TARGET)
+ 		list(APPEND targetExtraLibs ${SDL_TTF_LIB_TARGET})
+diff --git a/SDL/A133EGLProc.c b/SDL/A133EGLProc.c
+new file mode 100644
+index 0000000..c8945a9
+--- /dev/null
++++ b/SDL/A133EGLProc.c
+@@ -0,0 +1,25 @@
++// PowerVR on the A133P ships EGL 1.4, whose eglGetProcAddress returns NULL for every core GLES function.
++// PPSSPP's gl3stubInit loads GLES 3 through it, fails, and runs without GLES 3 (no depth blits, so games
++// that share depth hit the unimplemented depth copy assert). Preload this to fall back to libGLESv2.
++//
++// From https://github.com/MustardOS/roux (GPL v3), there preloaded. Linked in here, so that PPSSPP finds this one first.
++#define _GNU_SOURCE
++#include <dlfcn.h>
++#include <stddef.h>
++
++typedef void (*egl_proc_t)(void);
++typedef egl_proc_t (*egl_get_proc_t)(const char *);
++
++egl_proc_t eglGetProcAddress(const char *name) {
++    static egl_get_proc_t real;
++    static void *gles;
++
++    if (!real) real = (egl_get_proc_t) dlsym(RTLD_NEXT, "eglGetProcAddress");
++
++    egl_proc_t proc = real ? real(name) : NULL;
++    if (proc || !name) return proc;
++
++    if (!gles) gles = dlopen("libGLESv2.so.2", RTLD_NOW | RTLD_GLOBAL);
++    if (!gles) gles = dlopen("libGLESv2.so", RTLD_NOW | RTLD_GLOBAL);
++    return gles ? (egl_proc_t) dlsym(gles, name) : NULL;
++}

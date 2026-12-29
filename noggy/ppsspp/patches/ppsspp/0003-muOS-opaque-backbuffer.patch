@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 23:12:27 +0000
+Subject: [PATCH] muOS: opaque backbuffer
+
+From https://github.com/MustardOS/roux at 8d37548, packages/patches/ppsspp/0003-opaque-backbuffer.patch (GPL v3).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XSVuF4moPM8WLu1hisb3QK
+
+diff --git a/Common/GPU/thin3d.cpp b/Common/GPU/thin3d.cpp
+index aa079be..444ed8b 100644
+--- a/Common/GPU/thin3d.cpp
++++ b/Common/GPU/thin3d.cpp
+@@ -561,6 +561,8 @@ bool WindowAlphaShown() {
+ 	// through OpenXR, whose layers ignore alpha unless asked.
+ 	const std::string name = System_GetProperty(SYSPROP_NAME);
+ 	return startsWith(name, "Oculus:") || startsWith(name, "Meta:");
++#elif defined(SDL)
++	return true;
+ #else
+ 	return false;
+ #endif

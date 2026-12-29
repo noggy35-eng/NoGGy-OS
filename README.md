@@ -26,7 +26,7 @@ NoGGy OS is new. Versions marked "Pre-release" are still being tested, on one Tr
 **Faster games**
 - The processor runs at up to 2000 MHz in the heavy systems. Knulli normally stops at 1608 MHz.
 - The graphics chip holds its normal top speed in 3D games.
-- **PSP:** PPSSPP 2, much newer than the one in Knulli, from [my PPSSPP fork](https://github.com/noggy35-eng/ppsspp/tree/knulli-2.0.2). It has the speed-ups made for muOS and a few of our own, and is built around this processor.
+- **PSP:** PPSSPP 2, much newer than the one in Knulli, [built here](noggy/ppsspp). It has the speed-ups made for muOS and a few of our own, and is built around this processor.
 - **Dreamcast, Naomi and Atomiswave:** Flycast, set up for speed over looks.
 - **PlayStation:** a newer PCSX ReARMed that draws on a second processor core.
 - **Nintendo 64:** tuned for steadier sound and speed.
@@ -77,7 +77,7 @@ NoGGy OS is made from the official [Knulli](https://github.com/knulli-cfw/knulli
 | Folder | What's in it |
 |---|---|
 | `noggy/update` | NoGGy's settings and emulators as a package, which goes into the image. Until 1.1 it was also a [drag-and-drop download](noggy/download/README.md) |
-| `noggy/ppsspp` | How the PSP emulator is built. Its code is in [my PPSSPP fork](https://github.com/noggy35-eng/ppsspp/tree/knulli-2.0.2) |
+| `noggy/ppsspp` | How the PSP emulator is built, and our changes to it |
 | `noggy/youtube` | The YouTube player |
 | `noggy/image` | Builds NoGGy OS, with its theme, start-up screen and updater |
 | `noggy/update/release.patch` | All our changes to Knulli's own files: settings, menus and emulator patches |

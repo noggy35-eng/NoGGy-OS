@@ -22,7 +22,7 @@ NoGGy OS is a faster, simpler system for the **original TrimUI Smart Pro** (Allw
 | Drag-and-drop kit: installer, undo, report | `noggy/update` |
 | Finished kits and what's new in each | `noggy/download` |
 | SD card image, start-up screen, theme, test tools | `noggy/image` |
-| How the PSP emulator is built | `noggy/ppsspp`; its code is branch `knulli-2.0.2` of `noggy35-eng/ppsspp` |
+| How the PSP emulator is built | `noggy/ppsspp`: official PPSSPP 2.0.2 plus `patches/ppsspp`. There is no fork any more |
 | YouTube player (never tested on a console) | `noggy/youtube` |
 
 `noggy35-eng/EmuDrop` is a development copy. Its fixes were accepted by the original, `ahmadteeb/EmuDrop`, which is what people should download. It shows two version numbers, the app's and the game list's, so "3.1.0" and "2.0.0" together are normal.

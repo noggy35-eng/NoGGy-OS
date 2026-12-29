@@ -1,11 +1,15 @@
 #!/bin/bash
-# Builds PPSSPP 2.0.2 (muOS's speed-ups and ours) from our fork, with SDL3, for the TrimUI Smart Pro.
+# Builds PPSSPP 2.0.2 (the official one plus patches/ppsspp: muOS's speed-ups and ours), with SDL3, for the TrimUI Smart Pro.
 #   ./build.sh [out_dir] [jobs]
 # Needs docker (dockerd running), ARM64 emulation, patchelf and internet access for the first run.
 set -euo pipefail
 H=$(cd "$(dirname "$0")" && pwd); O=$(realpath -m "${1:-$H/out}"); J=${2:-3}; K=$H/work; mkdir -p "$K" "$O"
 if [ ! -f "$K/src/.complete" ]; then
-  [ -d "$K/src/.git" ] || git clone --depth 1 -b knulli-2.0.2 https://github.com/noggy35-eng/ppsspp.git "$K/src"
+  if [ ! -f "$K/src/.patched" ]; then
+    rm -rf "$K/src"; git clone --depth 1 -b v2.0.2 https://github.com/hrydgard/ppsspp.git "$K/src"
+    for p in "$H"/patches/ppsspp/*.patch; do git -C "$K/src" apply --index --whitespace=nowarn "$p"; done
+    touch "$K/src/.patched"
+  fi
   git -C "$K/src" submodule update --init --depth 1 $(git -C "$K/src" ls-tree -r HEAD | grep '^160000' | cut -f2 | grep -v 'macOS\|frametests\|pspautotests\|oboe')
   git -C "$K/src/ext/armips" submodule update --init --depth 1
   # The build box can't read the version from git.

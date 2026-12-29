@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 23:12:28 +0000
+Subject: [PATCH] muOS: image copy on older mali drivers
+
+From https://github.com/MustardOS/roux at 8d37548, packages/patches/ppsspp/0005-image-copy-on-older-mali-drivers.patch (GPL v3).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XSVuF4moPM8WLu1hisb3QK
+
+diff --git a/Common/GPU/OpenGL/GLFeatures.cpp b/Common/GPU/OpenGL/GLFeatures.cpp
+index 782d856..4913cfe 100644
+--- a/Common/GPU/OpenGL/GLFeatures.cpp
++++ b/Common/GPU/OpenGL/GLFeatures.cpp
+@@ -470,9 +470,10 @@ bool CheckGLExtensions() {
+ 		void *invalidAddress2 = (void *)eglGetProcAddress("AnotherInvalidGlCall2");
+ 		DEBUG_LOG(Log::G3D, "Addresses returned for invalid extensions: %p %p", invalidAddress, invalidAddress2);
+ #endif
++#endif
+ 
+-		// These are all the same.  Let's alias.
+-		if (!gl_extensions.OES_copy_image) {
++#if defined(USING_GLES2)
++		if (!glCopyImageSubDataOES) {
+ 			if (gl_extensions.NV_copy_image) {
+ 				glCopyImageSubDataOES = (decltype(glCopyImageSubDataOES))eglGetProcAddress("glCopyImageSubDataNV");
+ 			} else if (gl_extensions.EXT_copy_image) {
+@@ -480,6 +481,9 @@ bool CheckGLExtensions() {
+ 			}
+ 		}
+ 
++#endif
++
++#if defined(__ANDROID__)
+ 		if (gl_extensions.NV_framebuffer_blit) {
+ 			glBlitFramebufferNV = (PFNGLBLITFRAMEBUFFERNVPROC)eglGetProcAddress("glBlitFramebufferNV");
+ 		}

@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 23:12:27 +0000
+Subject: [PATCH] muOS: upscaling for the default shaders
+
+From https://github.com/MustardOS/roux at 8d37548, packages/patches/ppsspp/0002-upscaling-for-the-default-shaders.patch (GPL v3).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XSVuF4moPM8WLu1hisb3QK
+
+diff --git a/assets/shaders/defaultshaders.ini b/assets/shaders/defaultshaders.ini
+index 460e1db..4297677 100644
+--- a/assets/shaders/defaultshaders.ini
++++ b/assets/shaders/defaultshaders.ini
+@@ -305,6 +305,7 @@ Name=Sharp Bilinear Upscaler
+ Fragment=upscale_sharp_bilinear.fsh
+ Vertex=upscale_sharp_bilinear.vsh
+ OutputResolution=True
++Upscaling=True
+ [FSR-EASU]
+ Name=FSR-EASU (upscale)
+ Author=Advanced Micro Devices, Inc.

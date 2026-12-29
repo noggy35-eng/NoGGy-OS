@@ -75,7 +75,7 @@ From 0.1:
 - NoGGy XP theme
 - Shorter system list (dropped emulators are hidden, not erased)
 
-Emulator source: [PCSX ReARMed](https://github.com/libretro/pcsx_rearmed) at `739260736b4d6ab22921ffd2391762476199c434` and [Flycast Xtreme](https://github.com/metallic77/flycast) at `603814c9f73b773c455d9a497f389d2f93a257fd`, and [our PPSSPP fork](https://github.com/noggy35-eng/ppsspp/tree/knulli-2.0.2), branch `knulli-2.0.2` (GPL 2 or later, with parts under GPL 3), with the patches and build settings in this repository (the `noggy/update` folder has the build script).
+Emulator source: [PCSX ReARMed](https://github.com/libretro/pcsx_rearmed) at `739260736b4d6ab22921ffd2391762476199c434` and [Flycast Xtreme](https://github.com/metallic77/flycast) at `603814c9f73b773c455d9a497f389d2f93a257fd`, and [PPSSPP](https://github.com/hrydgard/ppsspp) 2.0.2 with the changes in `noggy/ppsspp/patches/ppsspp` (GPL 2 or later, with parts under GPL 3), with the patches and build settings in this repository (the `noggy/update` folder has the build script).
 
 # YouTube add-on
 

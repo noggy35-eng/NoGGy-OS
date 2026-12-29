@@ -1,0 +1,109 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 00:17:44 +0000
+Subject: [PATCH] Controls: a button for the layout Knulli sets up
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XSVuF4moPM8WLu1hisb3QK
+
+diff --git a/Core/KeyMapDefaults.cpp b/Core/KeyMapDefaults.cpp
+index db649c8..028b3ea 100644
+--- a/Core/KeyMapDefaults.cpp
++++ b/Core/KeyMapDefaults.cpp
+@@ -374,6 +374,41 @@ static const DefMappingStruct defaultVRRightController[] = {
+ 	{VIRTKEY_AXIS_X_MAX, NKCODE_DPAD_RIGHT},
+ };
+ 
++static const DefMappingStruct defaultKnulliPadMap[] = {
++	{CTRL_CROSS          , NKCODE_BUTTON_2},
++	{CTRL_CIRCLE         , NKCODE_BUTTON_3},
++	{CTRL_SQUARE         , NKCODE_BUTTON_4},
++	{CTRL_TRIANGLE       , NKCODE_BUTTON_1},
++	{CTRL_UP             , NKCODE_DPAD_UP},
++	{CTRL_RIGHT          , NKCODE_DPAD_RIGHT},
++	{CTRL_DOWN           , NKCODE_DPAD_DOWN},
++	{CTRL_LEFT           , NKCODE_DPAD_LEFT},
++	{CTRL_START          , NKCODE_BUTTON_10},
++	{CTRL_SELECT         , NKCODE_BUTTON_9},
++	{CTRL_LTRIGGER       , NKCODE_BUTTON_6},
++	{CTRL_RTRIGGER       , NKCODE_BUTTON_5},
++	{VIRTKEY_AXIS_X_MIN, JOYSTICK_AXIS_X, -1},
++	{VIRTKEY_AXIS_X_MAX, JOYSTICK_AXIS_X, +1},
++	{VIRTKEY_AXIS_Y_MIN, JOYSTICK_AXIS_Y, +1},
++	{VIRTKEY_AXIS_Y_MAX, JOYSTICK_AXIS_Y, -1},
++	{VIRTKEY_AXIS_RIGHT_X_MIN, JOYSTICK_AXIS_Z, -1},
++	{VIRTKEY_AXIS_RIGHT_X_MAX, JOYSTICK_AXIS_Z, +1},
++	{VIRTKEY_AXIS_RIGHT_Y_MIN, JOYSTICK_AXIS_RZ, +1},
++	{VIRTKEY_AXIS_RIGHT_Y_MAX, JOYSTICK_AXIS_RZ, -1},
++};
++
++// Knulli turns the hotkey combinations into these.
++static const DefMappingStruct defaultKnulliHotkeyMap[] = {
++	{VIRTKEY_REWIND        , NKCODE_F1},
++	{VIRTKEY_FASTFORWARD   , NKCODE_F2},
++	{VIRTKEY_SAVE_STATE    , NKCODE_F3},
++	{VIRTKEY_LOAD_STATE    , NKCODE_F4},
++	{VIRTKEY_PREVIOUS_SLOT , NKCODE_F5},
++	{VIRTKEY_NEXT_SLOT     , NKCODE_F6},
++	{VIRTKEY_SCREENSHOT    , NKCODE_F7},
++	{VIRTKEY_PAUSE         , NKCODE_F9},
++};
++
+ static void SetDefaultKeyMap(InputDeviceID deviceId, const DefMappingStruct *array, size_t count, bool replace) {
+ 	for (size_t i = 0; i < count; i++) {
+ 		if (array[i].direction == 0)
+@@ -430,6 +465,10 @@ void SetDefaultKeyMap(DefaultMaps dmap, bool replace) {
+ 	case DEFAULT_MAPPING_RETROID_CONTROLLER:
+ 		SetDefaultKeyMap(DEVICE_ID_PAD_0, defaultRetroidControllerMap, ARRAY_SIZE(defaultRetroidControllerMap), replace);
+ 		break;
++	case DEFAULT_MAPPING_KNULLI:
++		SetDefaultKeyMap(DEVICE_ID_PAD_0, defaultKnulliPadMap, ARRAY_SIZE(defaultKnulliPadMap), replace);
++		SetDefaultKeyMap(DEVICE_ID_KEYBOARD, defaultKnulliHotkeyMap, ARRAY_SIZE(defaultKnulliHotkeyMap), replace);
++		break;
+ 	case DEFAULT_MAPPING_VR_HEADSET:
+ 		SetDefaultKeyMap(DEVICE_ID_XR_CONTROLLER_LEFT, defaultVRLeftController, ARRAY_SIZE(defaultVRLeftController), replace);
+ 		SetDefaultKeyMap(DEVICE_ID_XR_CONTROLLER_RIGHT, defaultVRRightController, ARRAY_SIZE(defaultVRRightController), replace);
+diff --git a/Core/KeyMapDefaults.h b/Core/KeyMapDefaults.h
+index 69c2fb2..8764592 100644
+--- a/Core/KeyMapDefaults.h
++++ b/Core/KeyMapDefaults.h
+@@ -14,6 +14,7 @@ enum DefaultMaps {
+ 	DEFAULT_MAPPING_MOQI_I7S,
+ 	DEFAULT_MAPPING_RETROID_CONTROLLER,
+ 	DEFAULT_MAPPING_VR_HEADSET,
++	DEFAULT_MAPPING_KNULLI,  // What Knulli sets up for a controller, and its hotkeys
+ };
+ 
+ void SetDefaultKeyMap(DefaultMaps dmap, bool replace);
+diff --git a/UI/Settings/ControlsPage.cpp b/UI/Settings/ControlsPage.cpp
+index 0fe7a8e..6c6ca7f 100644
+--- a/UI/Settings/ControlsPage.cpp
++++ b/UI/Settings/ControlsPage.cpp
+@@ -21,11 +21,14 @@
+ 
+ #include "Common/Data/Text/I18n.h"
+ #include "Common/System/Display.h"
++#include "Common/System/OSD.h"
+ #include "Common/System/System.h"
+ #include "Common/UI/ScreenManager.h"
+ #include "Common/UI/View.h"
+ #include "Core/Config.h"
+ #include "Core/ConfigValues.h"
++#include "Core/KeyMap.h"
++#include "Core/KeyMapDefaults.h"
+ #include "UI/ControlMappingScreen.h"
+ #include "UI/GameSettingsScreen.h"
+ #include "UI/SettingsPage.h"
+@@ -43,6 +46,12 @@ void BuildControlsSettings(SettingsPage *page) {
+ 	page->Choice("Control mapping").OpensScreen().OnClick([host](UI::EventParams &e) {
+ 		host->PageScreenManager()->push(new ControlMappingScreen(host->PageGamePath()));
+ 	});
++	// Knulli sets this up at each start. This is for getting back to it.
++	page->Choice("Knulli button layout").OnClick([](UI::EventParams &e) {
++		KeyMap::ClearAllMappings();
++		KeyMap::SetDefaultKeyMap(KeyMap::DEFAULT_MAPPING_KNULLI, false);
++		g_OSD.Show(OSDType::MESSAGE_SUCCESS, "Knulli button layout is on", 3.0f);
++	});
+ 	page->Choice("Calibrate analog stick").OpensScreen().OnClick([host](UI::EventParams &e) {
+ 		host->PageScreenManager()->push(new AnalogCalibrationScreen(host->PageGamePath()));
+ 	});

@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 27 Dec 2026 23:12:29 +0000
+Subject: [PATCH] muOS: lighter lighting shaders
+
+From https://github.com/MustardOS/roux at 8d37548, packages/patches/ppsspp/0010-lighter-lighting-shaders.patch (GPL v3).
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XSVuF4moPM8WLu1hisb3QK
+
+diff --git a/GPU/GLES/GPU_GLES.cpp b/GPU/GLES/GPU_GLES.cpp
+index 9879787..e7d654b 100644
+--- a/GPU/GLES/GPU_GLES.cpp
++++ b/GPU/GLES/GPU_GLES.cpp
+@@ -148,6 +148,8 @@ u32 GPU_GLES::CheckGPUFeatures() const {
+ 	// Can't use switch-case in older glsl.
+ 	if ((gl_extensions.IsGLES && !gl_extensions.GLES3) || (!gl_extensions.IsGLES && !gl_extensions.VersionGEThan(1, 3)))
+ 		features &= ~GPU_USE_LIGHT_UBERSHADER;
++	if (gl_extensions.gpuVendor == GPU_VENDOR_ARM)
++		features &= ~GPU_USE_LIGHT_UBERSHADER;
+ 
+ 	features = CheckGPUFeaturesLate(features);
+ 

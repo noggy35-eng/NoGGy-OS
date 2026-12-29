@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 00:08:11 +0000
+Subject: [PATCH] Settings: a plain switch for slowing the PSP clock when
+ lagging
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XSVuF4moPM8WLu1hisb3QK
+
+diff --git a/Core/Config.cpp b/Core/Config.cpp
+index f3f2bad..94c12f2 100644
+--- a/Core/Config.cpp
++++ b/Core/Config.cpp
+@@ -605,8 +605,7 @@ static constexpr ConfigSetting cpuSettings[] = {
+ 	ConfigSetting("JitDisableFlags", SETTING(g_Config, uJitDisableFlags), (uint32_t)0, CfgFlag::PER_GAME),
+ 	ConfigSetting("CPUSpeed", SETTING(g_Config, iLockedCPUSpeed), 0, CfgFlag::PER_GAME | CfgFlag::REPORT)
+ 		.Label(I18NCat::SYSTEM, "PSP system clock speed").Range(0, 1000).Units("MHz").ZeroLabel("Auto"),
+-	ConfigSetting("CPUSpeedAutoMin", SETTING(g_Config, iAutoCPUSpeedMin), 0, CfgFlag::PER_GAME | CfgFlag::REPORT)
+-		.Label(I18NCat::SYSTEM, "Slow PSP clock when lagging (experimental)").Range(0, 222, 10).Units("MHz").ZeroLabel("Off"),
++	ConfigSetting("CPUSpeedAutoMin", SETTING(g_Config, iAutoCPUSpeedMin), 0, CfgFlag::PER_GAME | CfgFlag::REPORT),
+ };
+ 
+ static int DefaultInternalResolution() {
+diff --git a/UI/Settings/SystemPage.cpp b/UI/Settings/SystemPage.cpp
+index a3bc43f..9b6ea3f 100644
+--- a/UI/Settings/SystemPage.cpp
++++ b/UI/Settings/SystemPage.cpp
+@@ -253,7 +253,12 @@ void BuildSystemSettings(SettingsPage *page, SystemPageState *state) {
+ 
+ 	page->Setting(&g_Config.bForceLagSync).Disabled(&g_Config.bAutoFrameSkip).Hint({I18NCat::SYSTEM, "LowLatencyCPUTiming Tip", "Runs emulation in step with real time instead of a frame at a time, for less audio, input and network delay. Uses a little more CPU, and goes back to normal timing when the device is too busy. Previously called \"Force real clock sync\"."});
+ 	page->Setting(&g_Config.iLockedCPUSpeed).Hint({I18NCat::SYSTEM, "SystemClockSpeed Tip", "Changing the clock speed can affect performance and stability"});
+-	page->Setting(&g_Config.iAutoCPUSpeedMin).Hint({I18NCat::SYSTEM, "AutoCPUSpeedMin Tip", "The lowest clock the PSP may drop to while this device can't keep up. Some games then stay at full speed with fewer frames, others run slower."});
++	// 150 MHz is as low as it goes. Another limit can be set in ppsspp.ini.
++	page->Bool("Slow PSP clock when lagging (experimental)", [] {
++		return g_Config.iAutoCPUSpeedMin > 0;
++	}, [](bool on) {
++		g_Config.iAutoCPUSpeedMin = on ? 150 : 0;
++	}).Hint({I18NCat::SYSTEM, "AutoCPUSpeedMin Tip", "Slows the emulated PSP down a little, only while this device can't keep up. Some games then stay at full speed with fewer frames, others run slower."});
+ 	page->Setting(&g_Config.bIgnoreBadMemAccess);
+ 	if (System_GetPropertyBool(SYSPROP_ENOUGH_RAM_FOR_FULL_ISO)) {
+ 		page->Setting(&g_Config.bCacheFullIsoInRam).EnabledFunc([] {
