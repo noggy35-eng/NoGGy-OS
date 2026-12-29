@@ -1,0 +1,24 @@
+--- a/headless/Headless.cpp
++++ b/headless/Headless.cpp
+@@ -1528,6 +1528,21 @@
+ 	g_Config.bEnableWlan = true;
+ 	// The net tests want WLAN on, but a test run shouldn't depend on reaching a real adhoc server.
+ 	g_Config.sProAdhocServer = "localhost";
++	// Benchmark only: the same settings as on the console.
++	if (getenv("PPSSPP_BENCH")) {
++		g_Config.bFastMemory = true;
++		g_Config.bRenderMultiThreading = true;
++		g_Config.iInflightFrames = 3;
++		g_Config.bSASMixingThread = true;
++		g_Config.bGeThread = true;
++		g_Config.bEnableSound = true;
++		g_Config.bTexDeposterize = true;
++		g_Config.iTexScalingLevel = 1;
++		g_Config.iTexFiltering = 1;
++		g_Config.bUberShaderVertex = true;
++		g_Config.iDepthRasterMode = 1;
++		g_Config.iSkipGPUReadbackMode = 0;
++	}
+ 	// Headless doesn't join the app's instance counter (InitInstanceCounter), but behaves as the only
+ 	// instance: with the default 0, the localhost IP derived from it is 127.0.0.0, which macOS won't bind.
+ 	PPSSPP_ID = 1;

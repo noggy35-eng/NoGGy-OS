@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""NoGGy OS updates, from the releases of its GitHub page. The menu runs this under the names of
+Knulli's own programs, which would replace NoGGy OS with official Knulli:
+   knulli-update-check   prints the new version and ends with 0, or ends with 1 if there is none
+   knulli-upgrade        downloads it. The next start of the console switches over
+UPDATE TYPE in the menu: "stable" skips the releases marked as pre-release, the others include them."""
+import hashlib, os, re, shutil, subprocess, sys, time
+import requests
+
+API = os.environ.get('NOGGY_API', 'https://api.github.com/repos/noggy35-eng/NoGGy-OS/releases?per_page=30')
+MINE = '/usr/share/knulli/noggy.version'
+BOARD = '/boot/boot/knulli.board'
+SYSTEM, SIG = '/boot/boot/knulli.update', '/boot/boot/firmware.sig'
+FOLDER = '/userdata/system/upgrade'
+MB = 1024 * 1024
+
+
+class Problem(Exception):
+    pass
+
+
+def number(text):
+    return tuple(int(n) for n in text.split('.'))
+
+
+def newest():
+    """(version, download) of the newest release that is newer than this one, or None."""
+    if open(BOARD).read().strip() != 'trimui-smart-pro':
+        raise Problem('This is only for the TrimUI Smart Pro')
+    kind = subprocess.run(['knulli-settings-get', 'updates.type'], capture_output=True, text=True).stdout.strip()
+    tests = kind not in ('', 'stable')
+    r = requests.get(API, timeout=20, headers={'Accept': 'application/vnd.github+json'})
+    r.raise_for_status()
+    found = []
+    for release in r.json():
+        m = re.fullmatch(r'noggy-os-(\d+(?:\.\d+)+)', release['tag_name'])
+        if not m or release['draft'] or (release['prerelease'] and not tests):
+            continue
+        # A release without this file can't be installed over an older one.
+        for a in release['assets']:
+            if a['name'] == 'knulli.update' and a['state'] == 'uploaded' and (a.get('digest') or '').startswith('sha256:'):
+                found.append((number(m[1]), m[1], a))
+    best = max(found, key=lambda f: f[0], default=None)
+    return best[1:] if best and best[0] > number(open(MINE).read().strip()) else None
+
+
+def progress(text, done, total, last=[None]):
+    now = (text, done * 100 // total)
+    if now != last[0]:
+        last[0] = now
+        print(f'{text} >>> {now[1]}%', flush=True)
+
+
+def checksum(path, text, md5=None):
+    h, total, done = hashlib.sha256(), os.path.getsize(path), 0
+    with open(path, 'rb') as f:
+        while block := f.read(4 * MB):
+            h.update(block)
+            if md5:
+                md5.update(block)
+            done += len(block)
+            progress(text, done, total)
+    return 'sha256:' + h.hexdigest()
+
+
+def download(asset, part):
+    """Goes on where it stopped if the connection drops, also after a restart."""
+    size, tries = asset['size'], 0
+    while (have := os.path.getsize(part) if os.path.exists(part) else 0) < size:
+        try:
+            with requests.get(asset['browser_download_url'], stream=True, timeout=30,
+                              headers={'Range': f'bytes={have}-', 'Accept-Encoding': 'identity'}) as r:
+                r.raise_for_status()
+                if r.status_code != 206:
+                    have = 0
+                with open(part, 'ab' if have else 'wb') as f:
+                    for block in r.iter_content(MB):
+                        f.write(block)
+                        have += len(block)
+                        tries = 0
+                        progress('Downloading', have, size)
+        except requests.exceptions.RequestException:
+            tries += 1
+            if tries > 5:
+                raise Problem('The connection was lost. Try again to go on from here')
+            time.sleep(5 * tries)
+    if have != size:
+        os.remove(part)
+        raise Problem('The download was damaged. Please try again')
+
+
+def room(folder, needed):
+    s = os.statvfs(folder)
+    if s.f_bavail * s.f_frsize < needed + 50 * MB:
+        raise Problem(f'Not enough free space on the card: {needed // MB + 50} MB needed')
+
+
+def upgrade():
+    new = newest()
+    if not new:
+        raise Problem('No update available')
+    version, asset = new
+    size, good = asset['size'], asset['digest']
+    if os.path.exists(SYSTEM) and os.path.getsize(SYSTEM) == size and checksum(SYSTEM, 'Checking') == good:
+        return
+    os.makedirs(FOLDER, exist_ok=True)
+    part = f'{FOLDER}/noggy-os-{version}.part'
+    for old in os.listdir(FOLDER):
+        if old.startswith('noggy-os-') and f'{FOLDER}/{old}' != part:
+            os.remove(f'{FOLDER}/{old}')
+    room(FOLDER, size - (os.path.getsize(part) if os.path.exists(part) else 0))
+    download(asset, part)
+    if checksum(part, 'Checking') != good:
+        os.remove(part)
+        raise Problem('The download was damaged. Please try again')
+
+    tmp = '/boot/boot/noggy-copying.tmp'
+    subprocess.run(['mount', '-o', 'remount,rw', '/boot'], check=True)
+    try:
+        for old in (tmp, SYSTEM):
+            if os.path.exists(old):
+                os.remove(old)
+        room('/boot', size)
+        with open(part, 'rb') as a, open(tmp, 'wb') as b:
+            done = 0
+            while block := a.read(4 * MB):
+                b.write(block)
+                done += len(block)
+                progress('Copying', done, size)
+                if done % (64 * MB) == 0:
+                    os.fsync(b.fileno())
+            b.flush()
+            os.fsync(b.fileno())
+        # Read what is really on the card, not what is still in memory.
+        with open(tmp, 'rb') as f:
+            os.posix_fadvise(f.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
+        md5 = hashlib.md5()
+        if checksum(tmp, 'Checking', md5) != good:
+            raise Problem('The copy was damaged. Nothing was changed')
+        lines = open(SIG).read().splitlines()
+        for i, l in enumerate(lines):
+            key = l.split('=')[0]
+            if key == 'version':
+                base = re.search(r'\(.*\)', l)
+                lines[i] = f'version="NoGGy OS {version}{" " + base[0] if base else ""}"'
+            elif key == 'rootfs.squashfs_md5':
+                lines[i] = f'{key}={md5.hexdigest()}'
+            elif key == 'rootfs.squashfs_size':
+                lines[i] = f'{key}={size}'
+        with open(SIG + '.new', 'w') as f:
+            f.write('\n'.join(lines) + '\n')
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(SIG + '.new', SIG)
+        os.replace(tmp, SYSTEM)   # From here on the next start switches over.
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        os.sync()
+        subprocess.run(['mount', '-o', 'remount,ro', '/boot'])
+    os.remove(part)
+
+
+try:
+    if os.path.basename(sys.argv[0]) == 'knulli-update-check':
+        new = newest()
+        if not new:
+            sys.exit(1)
+        print(f'NoGGy OS {new[0]}')
+    else:
+        upgrade()
+        print('NoGGy OS is ready. Restart to switch over')
+# The menu shows the last line when something goes wrong.
+except Problem as e:
+    sys.exit(print(e) or 1)
+except requests.exceptions.RequestException as e:
+    print(e, file=sys.stderr)
+    sys.exit(print("Can't reach the update page on GitHub") or 1)
+except (OSError, subprocess.SubprocessError) as e:
+    print(repr(e), file=sys.stderr)
+    sys.exit(print("Can't write to the card. Nothing was changed") or 1)

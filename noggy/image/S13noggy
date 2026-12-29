@@ -1,0 +1,48 @@
+#!/bin/sh
+# NoGGy OS: gets the card ready, on the first start and after an update.
+[ "$1" = start ] || exit 0
+NEW=/usr/share/knulli/noggy.version
+KIT=/userdata/system/noggy
+CONF=/userdata/system/knulli.conf
+ES=/userdata/system/configs/emulationstation/es_settings.cfg
+cmp -s "$NEW" "$KIT/os-version" && exit 0
+mkdir -p /var/run   # knulli-settings-set keeps its lock there
+
+mkdir -p "$KIT" /userdata/roms/ports && cp -r /usr/share/noggy/card/. /userdata/ || exit 1
+# From the drag-and-drop version. Its installer and undo don't apply here, as NoGGy is part of the system.
+rm -f "/userdata/roms/ports/Install NoGGy.sh" "/userdata/roms/ports/Undo NoGGy.sh"
+
+# Once, on a card that comes from official Knulli or the drag-and-drop version. The old settings are kept.
+if [ ! -e "$KIT/os-version" ] && ! cmp -s "$CONF" /usr/share/knulli/datainit/system/knulli.conf; then
+    B=$KIT/before-noggy-os
+    if [ ! -d "$B" ]; then
+        mkdir "$B" && cp "$CONF" "$B/" && { [ ! -f "$ES" ] || cp "$ES" "$B/"; } || exit 1
+    fi
+    {
+        date
+        knulli-settings-set system.telemetry 0
+        # Old emulator settings would override ours, and some name emulators that have left the menus.
+        SYS=/usr/share/emulationstation/es_systems.cfg
+        P="python3 /usr/share/noggy/choices.py"
+        [ -f "$KIT/previous-emulator-settings/done" ] || $P reset "$CONF" "$SYS" /userdata/system/configs "$KIT/previous-emulator-settings"
+        $P clear "$CONF" "$SYS" "$KIT/previous-choices"
+        # Knulli's standard theme becomes ours. One that somebody chose stays.
+        [ ! -f "$ES" ] || sed -i 's/name="ThemeSet" value="es-theme-art-book-next"/name="ThemeSet" value="es-theme-noggy-os"/' "$ES"
+        # The first picture is on the other drive, outside the system file.
+        L=/usr/share/noggy/bootlogo.bmp
+        if [ -f /boot/bootlogo.bmp ] && ! cmp -s "$L" /boot/bootlogo.bmp && cp /boot/bootlogo.bmp "$B/" && mount -o remount,rw /boot; then
+            cp "$L" /boot/bootlogo.new && sync && mv /boot/bootlogo.new /boot/bootlogo.bmp
+            sync; mount -o remount,ro /boot
+        fi
+    } > "$KIT/moved-in.txt" 2>&1
+fi
+# The Carbon theme is no longer in the system since 1.4.
+if [ -f "$ES" ] && [ ! -d /userdata/themes/es-theme-carbon ]; then
+    sed -i 's/name="ThemeSet" value="es-theme-carbon"/name="ThemeSet" value="es-theme-noggy-os"/' "$ES"
+fi
+# Updates come from NoGGy's own page since 1.3. Before that, NoGGy had switched the check off.
+if [ ! -e "$KIT/own-updates" ]; then
+    knulli-settings-set updates.enabled 1 && touch "$KIT/own-updates"
+fi
+cp "$NEW" "$KIT/os-version"
+sync

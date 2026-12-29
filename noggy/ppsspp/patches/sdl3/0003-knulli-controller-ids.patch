@@ -1,0 +1,29 @@
+Give controllers the same IDs and button numbers as Knulli's SDL2, so that its button setup is recognised.
+
+Knulli's SDL2 always builds the ID from the vendor, product and version numbers. SDL3 uses the name instead when
+the vendor is 0, as it is for the TrimUI Smart Pro's own controls. Knulli also numbers the buttons of every
+controller in the order of their key codes. Goes on top of muOS's 0002.
+
+--- a/src/joystick/SDL_joystick.c
++++ b/src/joystick/SDL_joystick.c
+@@ -2955,7 +2955,7 @@
+     *guid16++ = SDL_Swap16LE(bus);
+     *guid16++ = SDL_Swap16LE(crc);
+ 
+-    if (vendor) {
++    if (vendor || !driver_signature) {
+         *guid16++ = SDL_Swap16LE(vendor);
+         *guid16++ = 0;
+         *guid16++ = SDL_Swap16LE(product);
+--- a/src/joystick/linux/SDL_sysjoystick.c
++++ b/src/joystick/linux/SDL_sysjoystick.c
+@@ -1233,8 +1233,7 @@
+     Uint8 key_pam_size, abs_pam_size;
+     bool use_deadzones = SDL_GetHintBoolean(SDL_HINT_JOYSTICK_LINUX_DEADZONES, false);
+     bool use_hat_deadzones = SDL_GetHintBoolean(SDL_HINT_JOYSTICK_LINUX_HAT_DEADZONES, true);
+-    const int bus = joystick->hwdata->guid.data[0];
+-    const int first = (bus == SDL_HARDWARE_BUS_USB || bus == SDL_HARDWARE_BUS_BLUETOOTH) ? BTN_JOYSTICK : 0;
++    const int first = 0;
+ 
+     SDL_AssertJoysticksLocked();
+ 

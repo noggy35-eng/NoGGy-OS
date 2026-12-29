@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- While the menu loads: the start-up picture, with a progress bar. -->
+<theme>
+	<formatVersion>7</formatVersion>
+	<view name="splash">
+		<splash name="splash">
+			<backgroundColor>090c11</backgroundColor>
+		</splash>
+		<image name="background">
+			<path>:/logo.png</path>
+		</image>
+		<image name="progressbar">
+			<path>./art/white.png</path>
+			<pos>0.5 0.9236</pos>
+			<origin>0.5 0.5</origin>
+			<size>0.922 0.0139</size>
+			<color>282624</color>
+			<colorEnd>282624</colorEnd>
+		</image>
+		<image name="progressbar:active">
+			<color>ff9a2e</color>
+			<colorEnd>ff9a2e</colorEnd>
+		</image>
+		<text name="label">
+			<pos>0 0.86</pos>
+			<size>1 0.05</size>
+			<fontPath>./fonts/Rajdhani-SemiBold.ttf</fontPath>
+			<fontSize>0.034</fontSize>
+			<color>f6f3ee</color>
+			<alignment>center</alignment>
+		</text>
+	</view>
+</theme>

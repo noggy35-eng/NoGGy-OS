@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pop-up menus. -->
+<theme>
+	<formatVersion>7</formatVersion>
+	<view name="menu">
+		<menuBackground name="menubg">
+			<path>./art/menuframe.png</path>
+			<color>ffffff</color>
+			<centerColor>ffffff</centerColor>
+			<cornerSize>48 48</cornerSize>
+			<scrollbarColor>ff9a2e</scrollbarColor>
+			<scrollbarSize>0.006</scrollbarSize>
+			<scrollbarCorner>0.3</scrollbarCorner>
+			<scrollbarAlignment>innerright</scrollbarAlignment>
+		</menuBackground>
+		<menuText name="menutitle">
+			<fontPath>${f.title}</fontPath>
+			<fontSize>0.045</fontSize>
+			<color>ff9a2e</color>
+		</menuText>
+		<menuText name="menufooter">
+			<fontPath>${f.text}</fontPath>
+			<fontSize>0.036</fontSize>
+			<color>b9b4ab</color>
+		</menuText>
+		<menuText name="menutext">
+			<fontPath>${f.text}</fontPath>
+			<fontSize>0.036</fontSize>
+			<color>f6f3ee</color>
+			<separatorColor>2a2f37</separatorColor>
+			<selectorColor>ff9a2e</selectorColor>
+			<selectorColorEnd>ff9a2e</selectorColorEnd>
+			<selectedColor>14100b</selectedColor>
+		</menuText>
+		<menuTextSmall name="menutextsmall">
+			<fontPath>${f.text}</fontPath>
+			<fontSize>0.036</fontSize>
+			<color>b9b4ab</color>
+		</menuTextSmall>
+		<menuGroup name="menugroup">
+			<fontPath>${f.text}</fontPath>
+			<fontSize>0.036</fontSize>
+			<color>ff9a2e</color>
+			<backgroundColor>191f28</backgroundColor>
+			<separatorColor>2a2f37</separatorColor>
+			<lineSpacing>1.7</lineSpacing>
+		</menuGroup>
+		<!-- tick boxes and slider knob: see the resources folder -->
+		<menuButton name="menubutton">
+			<path>./art/button.png</path>
+			<filledPath>./art/button-selected.png</filledPath>
+			<cornerSize>10 10</cornerSize>
+		</menuButton>
+		<menuTextEdit name="menutextedit">
+			<inactive>./art/textbox.png</inactive>
+			<active>./art/textbox-active.png</active>
+		</menuTextEdit>
+		<menuIcons name="menuicons">
+			<iconSystem>./art/menu-system.png</iconSystem>
+			<iconUpdates>./art/menu-updates.png</iconUpdates>
+			<iconControllers>./art/menu-controllers.png</iconControllers>
+			<iconGames>./art/menu-games.png</iconGames>
+			<iconUI>./art/menu-ui.png</iconUI>
+			<iconSound>./art/menu-sound.png</iconSound>
+			<iconNetwork>./art/menu-network.png</iconNetwork>
+			<iconScraper>./art/menu-scraper.png</iconScraper>
+			<iconAdvanced>./art/menu-advanced.png</iconAdvanced>
+			<iconQuit>./art/menu-quit.png</iconQuit>
+			<iconRestart>./art/menu-restart.png</iconRestart>
+			<iconShutdown>./art/menu-quit.png</iconShutdown>
+			<iconFastShutdown>./art/menu-quit.png</iconFastShutdown>
+			<iconManual>./art/menu-manual.png</iconManual>
+			<iconPlanemode>./art/menu-plane.png</iconPlanemode>
+			<iconRetroachievements>./art/menu-trophy.png</iconRetroachievements>
+		</menuIcons>
+	</view>
+</theme>

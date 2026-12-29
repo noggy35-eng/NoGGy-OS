@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The list of games. -->
+<theme>
+	<formatVersion>7</formatVersion>
+
+	<view name="basic,detailed,video,grid">
+		<image name="logo">
+			<pos>0.0670 0.0640</pos>
+			<origin>0.5 0.5</origin>
+			<maxSize>0.0594 0.1055</maxSize>
+			<linearSmooth>true</linearSmooth>
+			<zIndex>30</zIndex>
+		</image>
+		<text name="logoText">
+			<visible>false</visible>
+		</text>
+		<text name="title" extra="true">
+			<text>${system.fullName}</text>
+			<pos>0.1094 0.0200</pos>
+			<size>0.54 0.088</size>
+			<fontPath>${f.title}</fontPath>
+			<fontSize>0.050</fontSize>
+			<color>${c.text}</color>
+			<verticalAlignment>center</verticalAlignment>
+			<multiLine>false</multiLine>
+			<zIndex>30</zIndex>
+		</text>
+		<rectangle name="line" extra="true">
+			<pos>0.0375 0.1194</pos>
+			<size>0.925 0.0042</size>
+			<color>${c.orange}</color>
+			<zIndex>12</zIndex>
+		</rectangle>
+	</view>
+
+	<view name="basic,detailed,video">
+		<textlist name="gamelist">
+			<pos>0.0375 0.1430</pos>
+			<size>0.4453 0.7700</size>
+			<fontPath>${f.text}</fontPath>
+			<fontSize>0.042</fontSize>
+			<lines>10</lines>
+			<alignment>left</alignment>
+			<horizontalMargin>0.0150</horizontalMargin>
+			<primaryColor>${c.text}</primaryColor>
+			<secondaryColor>ffc27a</secondaryColor>
+			<selectorColor>${c.orange}</selectorColor>
+			<selectedColor>${c.dark}</selectedColor>
+			<extraTextColor>${c.dim}</extraTextColor>
+			<extraTextSelectedColor>${c.dark}</extraTextSelectedColor>
+			<scrollbarColor>${c.orange}90</scrollbarColor>
+			<scrollbarSize>0.004</scrollbarSize>
+			<scrollbarAlignment>right</scrollbarAlignment>
+			<zIndex>20</zIndex>
+		</textlist>
+	</view>
+	<view name="basic">
+		<textlist name="gamelist">
+			<size>0.925 0.7700</size>
+		</textlist>
+	</view>
+
+	<view name="detailed,video">
+		<image name="brackets" extra="true">
+			<path>./art/brackets.png</path>
+			<pos>0.5125 0.1540</pos>
+			<size>0.45 0.4639</size>
+			<linearSmooth>true</linearSmooth>
+			<zIndex>12</zIndex>
+		</image>
+		<rectangle name="picture.back" extra="true">
+			<pos>0.5219 0.1706</pos>
+			<size>0.4312 0.4306</size>
+			<color>10151dcc</color>
+			<zIndex>12</zIndex>
+		</rectangle>
+		<image name="md_image">
+			<default>./icons/${system.theme}.png</default>
+			<pos>0.7375 0.3859</pos>
+			<origin>0.5 0.5</origin>
+			<maxSize>0.4312 0.4306</maxSize>
+			<linearSmooth>true</linearSmooth>
+			<zIndex>30</zIndex>
+		</image>
+		<video name="md_video">
+			<pos>0.7375 0.3859</pos>
+			<origin>0.5 0.5</origin>
+			<maxSize>0.4312 0.4306</maxSize>
+			<delay>1500</delay>
+			<showSnapshotNoVideo>true</showSnapshotNoVideo>
+			<showSnapshotDelay>true</showSnapshotDelay>
+			<zIndex>31</zIndex>
+		</video>
+		<image name="md_marquee">
+			<pos>2 2</pos>
+			<maxSize>0.01 0.01</maxSize>
+			<visible>false</visible>
+		</image>
+
+		<text name="md_name,md_lbl_rating,md_lbl_releasedate,md_lbl_developer,md_lbl_publisher,md_lbl_genre,md_lbl_players,md_lbl_lastplayed,md_lbl_playcount,md_lbl_gametime">
+			<pos>2 2</pos>
+			<color>00000000</color>
+		</text>
+		<text name="md_developer,md_publisher,md_players,md_playcount,md_gametime">
+			<pos>2 2</pos>
+			<size>0.1 0.04</size>
+		</text>
+		<datetime name="md_lastplayed">
+			<pos>2 2</pos>
+			<size>0.1 0.04</size>
+		</datetime>
+		<rating name="md_rating">
+			<pos>0.5125 0.6430</pos>
+			<size>0.1 0.034</size>
+			<filledPath>:/star_filled.svg</filledPath>
+			<unfilledPath>:/star_unfilled.svg</unfilledPath>
+			<color>${c.orange}</color>
+			<unfilledColor>6b5a42</unfilledColor>
+			<zIndex>40</zIndex>
+		</rating>
+		<datetime name="md_releasedate">
+			<pos>0.6350 0.6340</pos>
+			<size>0.07 0.052</size>
+			<format>%Y</format>
+			<fontPath>${f.text}</fontPath>
+			<fontSize>0.036</fontSize>
+			<color>${c.orange}</color>
+			<zIndex>40</zIndex>
+		</datetime>
+		<text name="md_genre">
+			<pos>0.6950 0.6340</pos>
+			<size>0.2675 0.052</size>
+			<fontPath>${f.text}</fontPath>
+			<fontSize>0.036</fontSize>
+			<color>${c.text}</color>
+			<alignment>right</alignment>
+			<verticalAlignment>center</verticalAlignment>
+			<multiLine>false</multiLine>
+			<zIndex>40</zIndex>
+		</text>
+		<text name="md_description">
+			<pos>0.5125 0.7000</pos>
+			<size>0.45 0.2130</size>
+			<fontPath>${f.text}</fontPath>
+			<fontSize>0.034</fontSize>
+			<lineSpacing>1.15</lineSpacing>
+			<color>cfc9bf</color>
+			<zIndex>40</zIndex>
+		</text>
+	</view>
+
+	<view name="grid">
+		<imagegrid name="gamegrid">
+			<pos>0.0375 0.1430</pos>
+			<size>0.925 0.7700</size>
+			<margin>0.012 0.018</margin>
+			<padding>0.004 0.006 0.008 0.006</padding>
+			<autoLayout>5 3</autoLayout>
+			<autoLayoutSelectedZoom>1</autoLayoutSelectedZoom>
+			<imageSource>image</imageSource>
+			<animateSelection>false</animateSelection>
+			<scrollbarColor>${c.orange}90</scrollbarColor>
+			<scrollbarSize>0.004</scrollbarSize>
+			<scrollbarAlignment>right</scrollbarAlignment>
+			<gameImage>./icons/default.png</gameImage>
+			<folderImage>./icons/custom-collections.png</folderImage>
+			<zIndex>20</zIndex>
+		</imagegrid>
+		<gridtile name="default">
+			<backgroundImage>./art/tile.png</backgroundImage>
+			<backgroundCornerSize>8 8</backgroundCornerSize>
+			<backgroundCenterColor>ffffff</backgroundCenterColor>
+			<backgroundEdgeColor>ffffff</backgroundEdgeColor>
+			<selectionMode>full</selectionMode>
+			<imageSizeMode>maxSize</imageSizeMode>
+			<padding>8 8</padding>
+			<imageColor>ffffff</imageColor>
+		</gridtile>
+		<gridtile name="selected">
+			<backgroundImage>./art/white.png</backgroundImage>
+			<backgroundCenterColor>${c.orange}</backgroundCenterColor>
+			<backgroundEdgeColor>${c.orange}</backgroundEdgeColor>
+		</gridtile>
+		<text name="gridtile">
+			<fontPath>${f.text}</fontPath>
+			<fontSize>0.032</fontSize>
+			<color>${c.text}</color>
+			<backgroundColor>00000000</backgroundColor>
+			<alignment>center</alignment>
+			<size>1 0.18</size>
+		</text>
+		<text name="gridtile_selected">
+			<color>${c.dark}</color>
+			<backgroundColor>${c.orange}</backgroundColor>
+		</text>
+	</view>
+</theme>

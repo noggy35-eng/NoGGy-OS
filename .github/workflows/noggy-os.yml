@@ -1,0 +1,40 @@
+# Builds the NoGGy OS image and publishes it under Releases. Started by hand: Actions > Build NoGGy OS > Run workflow.
+name: Build NoGGy OS
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  # The official release that NoGGy is made for.
+  OFFICIAL: https://github.com/knulli-cfw/knulli-linux/releases/download/20260511/knulli-a133-trimui-smart-pro-scarab-20260511.img.gz
+  OFFICIAL_SHA256: edcb67ccd7737f8bbd86143660dae3f397478d59f124e5a4a0f370abcc1d9b41
+  # The NoGGy package that goes in, from noggy/download.
+  KIT: "1.1"
+jobs:
+  build:
+    if: github.repository_owner == 'noggy35-eng'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: noggy
+      - name: Get the tools and the official image
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo apt-get update -q
+          sudo apt-get install -y -q squashfs-tools mtools qemu-user-static pigz imagemagick
+          curl -sfL --retry 3 -o official.img.gz "$OFFICIAL"
+          echo "$OFFICIAL_SHA256  official.img.gz" | sha256sum -c
+          df -h .
+      - name: Build
+        run: |
+          V=$(cat noggy/image/version.txt); echo "V=$V" >> "$GITHUB_ENV"
+          unzip -q "noggy/download/NoGGy-$KIT-smart-pro.zip" -d kit
+          sudo bash noggy/image/build-image.sh official.img.gz kit "$V" out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "noggy-os-$V" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "NoGGy OS $V for the TrimUI Smart Pro" --notes-file noggy/image/RELEASE.md \
+            "out/NoGGy-OS-$V-smart-pro.img.gz" out/knulli.update out/SHA256SUMS

@@ -1,0 +1,100 @@
+NoGGy for the TrimUI Smart Pro
+==============================
+
+You need the official Knulli release dated 2026/05/11. The installer checks
+this and stops, without changing anything, if yours is different.
+
+INSTALL
+1. Unzip this file on your computer.
+2. Open your console's shared folder, the one that contains "roms", "bios"
+   and "system".
+3. Drag the "roms" and "system" folders from here into it.
+   Say yes to merging the folders. None of your games or saves are replaced.
+4. Restart the console, open Ports and run "Install NoGGy".
+5. A window shows each step. Green at the bottom means it worked: press any
+   button to restart. Red means it didn't and nothing was changed. The message
+   says why, and is also saved in system/noggy/result.txt.
+
+SOMETHING NOT RIGHT?
+Run "NoGGy Report" in Ports. It changes nothing. It writes the file
+system/noggy/report.txt with your processor and graphics speeds, Wi-Fi state
+and emulator settings, and no passwords. Play a game for over a minute first and
+it also shows how fast the console really ran, and how warm it got.
+
+UNDO
+Run "Undo NoGGy" in Ports.
+
+IF THE CONSOLE WON'T START
+Put the SD card in a computer, open the drive called KNULLI, open its "boot"
+folder and delete the file called "overlay" (no ending). That puts the official
+system back. Your games are not on that drive.
+
+ALREADY HAVE AN OLDER NOGGY?
+Install over the top in the same way. No need to undo first.
+
+SPEED AND WI-FI
+- GPU BOOST holds the graphics chip at its normal top speed in Dreamcast, N64 and
+  PSP games. It is not an overclock. It is in the same menu as CPU BOOST.
+- Leave the "gpu_boost" entry in Knulli's Services menu off. It is made for other
+  chips and does nothing on this one.
+- Wi-Fi power saving is off, so the connection answers faster. Turn Wi-Fi off
+  when you don't need it to save battery.
+- The anonymous usage report Knulli sends at each start is off.
+
+YOUR OLD EMULATOR SETTINGS
+- The first install of 0.6 clears every emulator setting you saved, for all
+  systems and single games, so NoGGy's settings are used everywhere.
+- Wi-Fi, accounts, button layouts, saves and games are not touched.
+- Anything you change afterwards is kept, also by later NoGGy versions.
+- The old settings are kept in system/noggy/previous-emulator-settings, and
+  Undo puts them back.
+
+PLAYSTATION, PSP AND N64
+- Set up for speed at normal resolution. Pictures are only dropped when the
+  console falls behind, so easy games look the same as before.
+- No border or screen filter in PlayStation and N64 games. To get them back,
+  set DECORATION SET and SHADER SET in the menu.
+- PlayStation game still slow? Try THREADED SOUND in its settings. It can make the
+  sound glitch in some games, so it is off.
+
+PSP
+- PSP games use PPSSPP 2, with the speed-ups made for muOS. Knulli's original is
+  still there: set PPSSPP VERSION to Original if a game has problems.
+- Normal in-game saves work in both. Your old save states should load too, but
+  one made in PPSSPP 2 won't load in the original.
+- "PPSSPP 2, Vulkan (test)" draws in another way. In our first test it stuttered
+  more.
+- Game in slow motion? Set PSP CLOCK to Slow down when lagging. It slows the PSP
+  itself down a little, only while the game can't keep up. It is also in
+  PPSSPP's own menu, under Settings, System, Emulation, where it changes at once
+  and lasts until you leave the game.
+- Buttons mixed up? In PPSSPP's own menu, choose Settings, Controls, Knulli
+  button layout.
+
+GAME LOGS
+- Play for over a minute and system/noggy/game-logs gets a file for that game. It
+  shows how warm the console is and which part of it works hardest. The last 20
+  are kept. Nothing is sent anywhere.
+
+DREAMCAST
+- In Flycast's own settings, "Delete Game Config" clears old settings saved
+  for one game.
+- Still choppy? Lower DREAMCAST CPU SPEED to 120 or 100, or RENDER RESOLUTION
+  to 0.5x. Game runs in slow motion or acts oddly? Raise it to 160 or 200.
+- Missing shadows are on purpose: turn SHADOWS on to get them back.
+- CPU BOOST lets the processor run at 2000 MHz in Dreamcast, N64, PSP, Saturn
+  and PlayStation games, if your console's chip has that speed. It uses more
+  battery and gets warmer.
+  If games crash, pick 1800 MHz in the game's settings.
+
+GOOD TO KNOW
+- The emulators we dropped are hidden, not erased. Their games stay on the card.
+- Each system now offers its best emulator. Dreamcast, N64, PlayStation and Game
+  Boy Advance also keep one backup, for games that don't like the first one.
+  OpenBOR keeps four, because each game needs the version it was made for.
+- If you had picked an emulator that is gone, the installer switches that system
+  or game back to automatic. Undo brings your picks back.
+- An official Knulli update removes these changes, so update checks are turned
+  off. You can turn them back on in the menu.
+- PlayStation save states made before installing may not load. Normal in-game
+  saves are not affected.

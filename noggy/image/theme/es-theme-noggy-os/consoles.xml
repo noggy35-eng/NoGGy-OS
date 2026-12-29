@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The list of consoles, next to the operator. -->
+<theme>
+	<formatVersion>7</formatVersion>
+	<view name="system">
+		<image name="staticBackground" extra="true">
+			<path>./art/operator.png</path>
+		</image>
+		<carousel name="systemcarousel">
+			<type>vertical</type>
+			<pos>0.0375 0.1361</pos>
+			<size>0.4453 0.75</size>
+			<color>00000000</color>
+			<logoSize>0.4453 0.15</logoSize>
+			<logoScale>1</logoScale>
+			<maxLogoCount>5</maxLogoCount>
+			<minLogoOpacity>0.5</minLogoOpacity>
+			<scaledLogoSpacing>0</scaledLogoSpacing>
+			<systemInfoDelay>0</systemInfoDelay>
+			<zIndex>20</zIndex>
+			<itemTemplate>
+				<rectangle name="row">
+					<pos>0 0.055</pos>
+					<size>1 0.89</size>
+					<color>10151ddd</color>
+					<storyboard event="activate">
+						<animation property="color" from="10151ddd" to="${c.orange}ff" duration="90"/>
+					</storyboard>
+					<storyboard event="deactivate">
+						<animation property="color" from="${c.orange}ff" to="10151ddd" duration="90"/>
+					</storyboard>
+				</rectangle>
+				<rectangle name="edge">
+					<pos>0 0.055</pos>
+					<size>0.007 0.89</size>
+					<color>${c.orange}90</color>
+				</rectangle>
+				<image name="icon">
+					<path>{system:image}</path>
+					<pos>0.12 0.5</pos>
+					<origin>0.5 0.5</origin>
+					<maxSize>0.155 0.815</maxSize>
+					<linearSmooth>true</linearSmooth>
+				</image>
+				<text name="label">
+					<text>{system:fullName}</text>
+					<pos>0.225 0.055</pos>
+					<size>0.62 0.89</size>
+					<fontPath>${f.title}</fontPath>
+					<fontSize>0.042</fontSize>
+					<lineSpacing>1.05</lineSpacing>
+					<color>${c.text}ff</color>
+					<alignment>left</alignment>
+					<verticalAlignment>center</verticalAlignment>
+					<multiLine>true</multiLine>
+					<storyboard event="activate">
+						<animation property="color" from="${c.text}ff" to="${c.dark}ff" duration="90"/>
+					</storyboard>
+					<storyboard event="deactivate">
+						<animation property="color" from="${c.dark}ff" to="${c.text}ff" duration="90"/>
+					</storyboard>
+				</text>
+				<text name="count">
+					<text>{system:total}</text>
+					<pos>0.845 0.055</pos>
+					<size>0.115 0.89</size>
+					<fontPath>${f.text}</fontPath>
+					<fontSize>0.040</fontSize>
+					<color>${c.text}ff</color>
+					<alignment>right</alignment>
+					<verticalAlignment>center</verticalAlignment>
+					<multiLine>false</multiLine>
+					<storyboard event="activate">
+						<animation property="color" from="${c.text}ff" to="${c.dark}ff" duration="90"/>
+					</storyboard>
+					<storyboard event="deactivate">
+						<animation property="color" from="${c.dark}ff" to="${c.text}ff" duration="90"/>
+					</storyboard>
+				</text>
+			</itemTemplate>
+		</carousel>
+		<text name="systemInfo">
+			<pos>2 2</pos>
+			<color>00000000</color>
+			<backgroundColor>00000000</backgroundColor>
+		</text>
+	</view>
+</theme>
