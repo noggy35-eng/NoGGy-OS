@@ -58,6 +58,8 @@ Use the computer tools: `list_computer_folders`, then `request_computer_folder` 
 
 The next start swaps the new system in. The old overlay is kept as `boot/overlay.old`. An existing card keeps its chosen theme: `ThemeSet` in `system/configs/emulationstation/es_settings.cfg` on SHARE.
 
+The owner's laptop checks commands strictly: do deletes and edits as separate, simple steps, not in one long script.
+
 If the card won't eject, the attached folder may be holding it: the owner closes the Claude app.
 
 ## Things learned the hard way
@@ -74,17 +76,17 @@ If the card won't eject, the attached folder may be holding it: the owner closes
 
 - The plan since 2026-12-29: one NoGGy OS. New cards get the image, and Knulli cards get one file. The drag-and-drop kit is only a building block now.
 - **1.1** runs on the real console. It froze once, on the very first start, and never since. The cause isn't proven.
-- **1.2** (still start-up picture, and the matching theme) was copied to the owner's card on 2026-12-29 with the new theme selected. Ask how it went.
-- **1.3** adds the Wi-Fi updater and the move from official Knulli. Both passed on a PC, and neither has been tried on a console. 1.1 and 1.2 still have Knulli's updater, which would put official Knulli back, so a version from 1.3 on has to be copied to the owner's card by hand. After that, set `updates.type=alpha` in `system/knulli.conf` on SHARE, so the owner gets test versions.
-- **1.4** is 1.8 GB smaller (`noggy/image/slim.py`). Published as a prerelease, and passed the boot test. **The owner is skipping 1.2 and 1.3: put 1.4 straight on their card.** The Wi-Fi updater gets its first real test with the version after that.
+- **1.2** and **1.3** were never started on the console. 1.3 added the Wi-Fi updater and the move from official Knulli.
+- **1.4** is 1.8 GB smaller (`noggy/image/slim.py`) and has everything from 1.2 and 1.3, such as the still start-up picture and the matching theme. It is the first release in this repository. On 2026-12-30 it was copied to the owner's card over 1.1, with the new theme and Update Type alpha set. **It hasn't been started on the console yet.** Ask how it went.
+- The Wi-Fi updater gets its first real test with the version after 1.4.
 - All of these have the same emulators in the menus and the same settings.
 - NoGGy OS is only for the original Smart Pro, by the owner's choice. Other devices may come later.
 
 Next:
-1. Get 1.4 onto the owner's card, and fix whatever it shows up. Then compare frame rates with official Knulli in 3 or 4 games, for the table in `README.md`. Only publish measured numbers.
+1. Hear how 1.4 runs on the owner's console, and fix whatever it shows up. Then compare frame rates with official Knulli in 3 or 4 games, for the table in `README.md`. Only publish measured numbers.
 2. The flashed image has never been tried on a real card. Do that before calling it finished.
 3. When both are good, take the prerelease mark off, and update `README.md` and `RELEASE.md`.
-4. Then offer to remove the old copies in the computer's temp folder (`noggy-os-11`, `noggy-os-12`, `noggy-before-os`, `emudrop-card-7`, `EmuDrop-old-backup`). Until then they're the way back.
+4. Then offer to remove the old copies in the computer's temp folder (`noggy-os-11`, `noggy-os-12`, `noggy-os-14`, `noggy-before-os`, `emudrop-card-7`, `EmuDrop-old-backup`). Until then they're the way back.
 5. The YouTube player still needs a test on the console.
 
 Ideas: optional emulators as downloads on the console, starting with the ones `slim.py` removes (the owner's idea; emulators only, with their licences and source links, never games or BIOS files). Only if asked: a sharpening filter for PSP games, and a regular check for new muOS speed-ups.
