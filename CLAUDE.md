@@ -93,3 +93,13 @@ Next:
 5. The YouTube player still needs a test on the console.
 
 Ideas: optional emulators as downloads on the console, starting with the ones `slim.py` removes (the owner's idea; emulators only, with their licences and source links, never games or BIOS files). Only if asked: a sharpening filter for PSP games, and a regular check for new muOS speed-ups.
+
+## Side project: building on TrimUI's own system
+
+The owner's idea of 2026-12-30, for fun and separate from NoGGy OS. They'd like it inside the console, with the SD card only for games, and know that's risky. Nothing has been built or tried yet.
+
+- Official firmware 1.1.1: `trimui_tg5040_20251128_v1.1.1.zip` in the releases of `trimui/firmware_smartpro`. `sd_recovery_tg5040_smart_pro_v1.1.1_20251128.zip` (2 GB) there is their recovery card; not opened yet. Don't put TrimUI's files in this repository.
+- The `.awimg` isn't encrypted (`IMAGEWTY`, version 0x300, 38 files). `rootfs.fex` is a 540 MB ext4 disk: Tina Linux (OpenWrt), glibc 2.33, kernel 4.9.191. It has no RetroArch or game emulators, so those come from the SD card.
+- `usr/trimui/bin/runtrimui.sh` runs every `System/starts/*.sh` on the SD card, and starts `trimui/app/MainUI` from the card instead of the built-in menu if the folder `trimui` is there. So a replacement menu can be tried without flashing. CrossMix-OS uses this.
+- Our PPSSPP needs glibc 2.38 and `libpng16.so.16`, so it has to be rebuilt for this system.
+- Order: try everything from the card first. Before any flashing: a checked backup of the internal memory, a charged battery, and a tested way back. Never write the bootloader. The owner has to agree to each flash.
