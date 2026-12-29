@@ -1,6 +1,6 @@
 import sys,os,numpy as np
 from PIL import Image,ImageFilter
-SRC='es-theme-noggy-retro-desktop/icons/'  # the console icons to recolour, for the theme
+SRC=os.path.dirname(os.path.abspath(__file__))+'/../../theme/icon-originals/'  # the console icons to recolour, for the theme
 def ramp(l,stops):
     p=[s[0] for s in stops]; return np.stack([np.interp(l,p,[s[1][c] for s in stops]) for c in range(3)],-1)
 OLIVE=[(0,(8,9,8)),(.18,(26,27,24)),(.45,(74,66,44)),(.72,(122,108,74)),(.92,(178,160,118)),(1,(214,198,158))]

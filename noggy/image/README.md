@@ -17,7 +17,7 @@ How it differs from the drag-and-drop version:
 
 ## Theme
 
-`theme/es-theme-noggy-os` goes with the start-up screen, and new cards start with it. On a card that's already in use, choose it under **Start > User Interface Settings > Theme Set**. Its console icons were drawn for an earlier NoGGy theme and recoloured to match. Licence: CC BY-NC-SA 4.0, and the SIL Open Font License for the two fonts.
+`theme/es-theme-noggy-os` goes with the start-up screen, and new cards start with it. On a card that's already in use, choose it under **Start > User Interface Settings > Theme Set**. `startup/art/icons.py` recolours its console icons from the drawings in `theme/icon-originals`, which were made for an earlier NoGGy theme. Licence: CC BY-NC-SA 4.0, and the SIL Open Font License for the two fonts.
 
 ## Start-up screen
 

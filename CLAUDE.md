@@ -1,6 +1,6 @@
 # NoGGy OS: notes for Claude
 
-NoGGy OS is a faster, simpler system for the **original TrimUI Smart Pro** (Allwinner A133, PowerVR GE8300, 1 GB RAM, 1280x720), built on the official Knulli "Scarab" release of 2026/05/11. This is a public, standalone repository since 2026-12-29. It holds only our own work, in `noggy/`. Changes to Knulli's own files are in `noggy/update/release.patch`. The fork it came from, with the older history, is `noggy35-eng/NoGGy-OS-OLD`; don't change it, and the owner may delete it.
+NoGGy OS is a faster, simpler system for the **original TrimUI Smart Pro** (Allwinner A133, PowerVR GE8300, 1 GB RAM, 1280x720), built on the official Knulli "Scarab" release of 2026/05/11. This is a public, standalone repository since 2026-12-29. It holds only our own work, in `noggy/`. Changes to Knulli's own files are in `noggy/update/release.patch`. The fork it came from, with the older history, is `noggy35-eng/NoGGy-OS-OLD`. It is archived, nothing needs it, and the owner may delete it.
 
 ## Working with the owner
 
@@ -14,6 +14,7 @@ NoGGy OS is a faster, simpler system for the **original TrimUI Smart Pro** (Allw
 - Keep Pygame and PortMaster in the system, because EmuDrop needs Pygame.
 - EmuDrop: don't work on the part that finds or downloads games.
 - Artwork must be original.
+- The owner wants everything NoGGy OS needs in this repository, and nothing of it anywhere else. Don't make it depend on another repository of theirs.
 
 ## Where things are
 
@@ -25,7 +26,7 @@ NoGGy OS is a faster, simpler system for the **original TrimUI Smart Pro** (Allw
 | How the PSP emulator is built | `noggy/ppsspp`: official PPSSPP 2.0.2 plus `patches/ppsspp`. There is no fork any more |
 | YouTube player (never tested on a console) | `noggy/youtube` |
 
-`noggy35-eng/EmuDrop` is a development copy. Its fixes were accepted by the original, `ahmadteeb/EmuDrop`, which is what people should download. It shows two version numbers, the app's and the game list's, so "3.1.0" and "2.0.0" together are normal.
+`noggy35-eng/EmuDrop`, if it still exists, is a development copy that NoGGy OS doesn't need. Its fixes were accepted by the original, `ahmadteeb/EmuDrop`, which is what people should download. It shows two version numbers, the app's and the game list's, so "3.1.0" and "2.0.0" together are normal.
 
 ## Changing things
 
