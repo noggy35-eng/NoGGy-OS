@@ -77,7 +77,10 @@ If the card won't eject, the attached folder may be holding it: the owner closes
 - The plan since 2026-12-29: one NoGGy OS. New cards get the image, and Knulli cards get one file. The drag-and-drop kit is only a building block now.
 - **1.1** runs on the real console. It froze once, on the very first start, and never since. The cause isn't proven.
 - **1.2** and **1.3** were never started on the console. 1.3 added the Wi-Fi updater and the move from official Knulli.
-- **1.4** is 1.8 GB smaller (`noggy/image/slim.py`) and has everything from 1.2 and 1.3, such as the still start-up picture and the matching theme. It is the first release in this repository. On 2026-12-30 it was copied to the owner's card over 1.1, with the new theme and Update Type alpha set. **It hasn't been started on the console yet.** Ask how it went.
+- **1.4** is 1.8 GB smaller (`noggy/image/slim.py`) and has everything from 1.2 and 1.3, such as the still start-up picture and the matching theme. It is the first release in this repository. On 2026-12-30 it was copied to the owner's card over 1.1, with the new theme and Update Type alpha set. **It doesn't start:** three starts on the owner's console, and it stays on the NoGGy OS picture each time. The cause isn't known. Not known either: whether "Loading..." shows under the picture.
+  - Checked on a PC: the published `knulli.update` matches its checksum. The kernel isn't part of the update. The graphics driver files are still there after `slim.py`.
+  - What is ours and runs before the menu is ready: `startup/progressbar`, `S13noggy` (`rcS` waits for it) and the theme. None has been proven guilty. 1.1 did start on this console.
+  - Next: look on SHARE at `system/noggy/os-version` (1.4 means `S13noggy` finished) and the date of `es_log.txt` in `system/configs/emulationstation` (did the menu run?). If that isn't enough, use a `boot-custom.sh` that writes down the running programs and `dmesg`. Don't publish a fix as working before the console has started with it.
 - The Wi-Fi updater gets its first real test with the version after 1.4.
 - All of these have the same emulators in the menus and the same settings.
 - NoGGy OS is only for the original Smart Pro, by the owner's choice. Other devices may come later.
