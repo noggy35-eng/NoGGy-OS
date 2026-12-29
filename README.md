@@ -1,5 +1,7 @@
 # NoGGy OS for the TrimUI Smart Pro
 
+> ⚠️ **In alpha testing. It may not run.** NoGGy OS 1.4 doesn't start properly on our test console yet, and we're working on it. Keep a copy of your card if you try it.
+
 A faster, simpler system made for one console: the original **TrimUI Smart Pro**, built on [Knulli](https://knulli.org).
 
 **It only works on the original TrimUI Smart Pro**, not on the Smart Pro S, the Brick or anything else.
