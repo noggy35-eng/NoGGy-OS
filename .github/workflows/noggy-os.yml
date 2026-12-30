@@ -2,6 +2,11 @@
 name: Build NoGGy OS
 on:
   workflow_dispatch:
+    inputs:
+      official:
+        description: Official release (offered to everyone). Off means a pre-release, for testing
+        type: boolean
+        default: false
 permissions:
   contents: write
 env:
@@ -34,7 +39,9 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
+          KIND: ${{ inputs.official && '--latest' || '--prerelease' }}
         run: |
-          gh release create "noggy-os-$V" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+          sed -i "s/@SIZE@/$(stat -c %s out/knulli.update | sed ':a;s/\B[0-9]\{3\}\>/,&/;ta')/" noggy/image/RELEASE.md
+          gh release create "noggy-os-$V" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" "$KIND" \
             --title "NoGGy OS $V for the TrimUI Smart Pro" --notes-file noggy/image/RELEASE.md \
             "out/NoGGy-OS-$V-smart-pro.img.gz" out/knulli.update out/SHA256SUMS

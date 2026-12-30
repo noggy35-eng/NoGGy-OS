@@ -1,6 +1,8 @@
-> ⚠️ **In alpha testing. It may not run.** NoGGy OS 1.4 has started on one real console so far, and games are still being tested. Keep a copy of your card if you try it.
+> ⚠️ **In alpha testing. It may not run.** NoGGy OS 1.5 hasn't been started on a real console yet. 1.4 has, on one. Keep a copy of your card if you try it.
 
 **NoGGy OS for the original TrimUI Smart Pro.** This is Knulli (scarab, 2026/05/11) with NoGGy built in: faster emulator settings, PPSSPP 2 for PSP, 79 systems in the menus, and its own start-up screen and theme. **It only works on the original TrimUI Smart Pro**, not on the Smart Pro S, the Brick or anything else.
+
+**New in 1.5:** the start-up screen says what it's doing, such as "Setting up NoGGy OS 1.5. This only happens once...". If the menu can't open, the screen says so after a few minutes and leaves notes in `boot-check.txt` on the KNULLI drive. **Storage Device** set to "Any external" no longer stops the menu from opening when no USB drive is plugged in: it uses the SD card then.
 
 **New in 1.4:** 1.8 GB smaller. Emulators that weren't in the menus, the Carbon theme and files for other devices are gone, and the download is about 30% smaller. This doesn't change the speed of games.
 
@@ -13,7 +15,7 @@ Your games, saves, Wi-Fi and accounts stay.
 
 1. Coming from Knulli, it must be the release of 2026/05/11. Put the card in a computer and open the drive called KNULLI. Copy the file `knulli` from its `boot` folder to your computer. That's your way back.
 2. Download `knulli.update` below and copy it into the same `boot` folder. It needs about 2 GB of free space there.
-3. Check that the copy has the right size: 1,374,613,504 bytes for 1.4.
+3. Check that the copy has the right size: @SIZE@ bytes.
 4. Eject both KNULLI and SHARE, put the card in the console and switch it on. Leave it alone until the menu opens.
 
 Coming from Knulli, emulator settings go back to NoGGy's once. Your old ones are kept in `system/noggy`.

@@ -1,0 +1,70 @@
+#!/bin/sh
+# NoGGy OS: watches whether the menu opens. If it doesn't, it leaves notes in boot-check.txt on the KNULLI drive and says so
+# on the screen. A menu that is busy, for example with a long list of games, is left alone.
+[ "$1" = start ] || exit 0
+OUT=/tmp/boot-check.txt
+SLOW=${NOGGY_SLOW:-90}     # seconds until the first notes
+LAST=${NOGGY_LAST:-240}    # seconds until a menu can count as stuck
+QUIET=${NOGGY_QUIET:-120}  # and for how long it has to have done nothing
+now() { cut -d. -f1 /proc/uptime; }
+pid_of() {   # the first program with this name. The kernel cuts names at 15 letters
+    for c in /proc/[0-9]*/comm; do
+        read -r n < "$c" && [ "$n" = "$1" ] && { c=${c%/comm}; echo "${c#/proc/}"; return; }
+    done 2>/dev/null
+}
+# Processor time that everything with the menu's name has used, in 1/100 s. Its launcher has the same first 15 letters.
+work() {
+    for c in /proc/[0-9]*/comm; do
+        read -r n < "$c" && [ "$n" = emulationstatio ] && sed 's/.*) //' "${c%comm}stat"
+    done 2>/dev/null | awk '{n += $12 + $13} END {print n + 0}'
+}
+# People may show these notes to others: no links, commands, Wi-Fi names or addresses.
+look() {
+    echo "######## $(cat /usr/share/knulli/knulli.version), $(($(now) - BEGIN)) seconds after the start"
+    echo "last step: $(cat /tmp/status.txt)"
+    echo "menu: started $STARTS times, program number now: $(pid_of emulationstatio)"
+    echo "card set up for: $(cat /userdata/system/noggy/os-version)"
+    echo "storage: $(grep -E '^ *sharedevice=' /boot/knulli-boot.conf | cut -d' ' -f1)"
+    grep -E ' /(userdata|boot) ' /proc/mounts | grep -vE '^//|:/' | cut -d' ' -f1-3
+    touch /userdata/.noggy-write && rm /userdata/.noggy-write && echo "the storage can be written to"
+    grep ThemeSet /userdata/system/configs/emulationstation/es_settings.cfg
+    echo "== space and memory"; df -h | grep -vE '^//|:/'; free
+    echo "== steps"; cat /var/run/boot.log
+    echo "== programs: number, state, what it waits for, name"
+    for p in /proc/[0-9]*; do
+        echo "${p#/proc/} $(sed 's/.*) \(.\).*/\1/' "$p/stat") $(cat "$p/wchan") $(cat "$p/comm")"
+    done
+    echo "== menu log"; tail -30 /userdata/system/configs/emulationstation/es_log.txt | grep -v '://'
+    echo "== kernel"; dmesg | tail -120 | grep -viE 'ssid|serial|command line|([0-9a-f]{2}:){5}'
+}
+on_card() { mount -o remount,rw /boot; "$@"; sync; mount -o remount,ro /boot; }
+keep() { on_card cp $OUT /boot/boot-check.txt; }
+watch() {
+    BEGIN=$(now); STARTS=0; OLD=; NOTED=; WORK=0; T=0; IDLE=0
+    while sleep 2; do
+        T=$((T + 2)); IDLE=$((IDLE + 2))   # not the clock, which also counts sleep
+        # Open, or a game that is set to start by itself.
+        if [ -e /tmp/emulationstation.ready ] || [ -n "$(pid_of emulatorlaunche)" ]; then
+            [ -z "$NOTED" ] || on_card rm -f /boot/boot-check.txt   # it was only slow
+            return
+        fi
+        # Somebody has switched the menu off.
+        [ -e /var/run/knulli.share.mounted ] && [ "$(knulli-settings-get system.es.atstartup)" = 0 ] && return
+        # Knulli's launcher writes this file each time, just before it starts the menu. If the menu quits, it does so again.
+        N=$(stat -c %Y /var/run/switch_screen_current 2>/dev/null)
+        if [ -n "$N" ] && [ "$N" != "$OLD" ]; then STARTS=$((STARTS + 1)); OLD=$N; WORK=0; IDLE=0; fi
+        W=$(work)
+        [ "$W" -gt $((WORK + 20)) ] && { WORK=$W; IDLE=0; }
+        if [ -z "$NOTED" ] && [ $T -ge "$SLOW" ]; then
+            # S13noggy may be writing to the same drive.
+            case "$(cat /tmp/status.txt)" in *S13noggy) [ $T -ge "$LAST" ];; esac && { NOTED=1; look > $OUT 2>&1; keep; }
+        fi
+        [ $STARTS -ge 5 ] && break
+        [ $STARTS -ge 1 ] && [ $T -ge "$LAST" ] && [ $IDLE -ge "$QUIET" ] && break
+    done
+    look >> $OUT 2>&1; keep
+    killall -9 emulationstation-standalone; killall -9 emulationstation
+    killall progressbar; sleep 1; killall -9 progressbar   # first the gentle way, so that it lets go of the screen
+    exec /usr/bin/progressbar --message "The menu didn't open. See boot-check.txt on the KNULLI drive of your SD card."
+}
+watch > /dev/null 2>&1 &

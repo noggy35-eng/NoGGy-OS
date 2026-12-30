@@ -58,8 +58,37 @@ is "updates: no internet gives a clear message" "knulli-upgrade | tail -1 | grep
 
 cd /userdata/sdl; [ -e libSDL2-2.0.so.0 ] || ln -s "$(ls | grep libSDL2 | head -1)" libSDL2-2.0.so.0
 export LD_LIBRARY_PATH=/userdata/sdl SDL_VIDEODRIVER=dummy SDL_RENDER_DRIVER=software
-echo /etc/init.d/S12populateshare > /tmp/status.txt; /usr/bin/progressbar & P=$!; sleep 4
+mount -o remount,rw /boot; echo 1.0 > $U/noggy/os-version; echo sharedevice=ANYEXTERNAL > /boot/knulli-boot.conf; echo /etc/init.d/S11share > /tmp/status.txt
+NOGGY_ART=/usr/share/noggy/startup /usr/bin/progressbar > /tmp/said & P=$!; sleep 2; echo /etc/init.d/S13noggy > /tmp/status.txt; sleep 2
 [ -d /proc/$P ] && echo "start-up screen: running" || { echo "FAILED: the start-up screen stopped by itself"; exit 1; }
 echo /etc/init.d/S99userservices > /tmp/status.txt; sleep 3
 [ -d /proc/$P ] && { echo "FAILED: the start-up screen did not end"; exit 1; }
-wait $P && echo "start-up screen: ended properly" || n=1; exit $n
+wait $P && echo "start-up screen: ended properly" || n=1
+is "start-up screen: says what it does" "[ \"\$(cut -c1-20 /tmp/said | tr '\n' '|')\" = 'Looking for your USB|Setting up NoGGy OS |Opening the menu...|' ]"
+# Without a USB drive, "any external" storage has to go back to the card and not take the system file (/dev/loop0).
+mkdir /tmp/b; cat > /tmp/b/blkid <<'X'
+#!/bin/sh
+[ -n "$1" ] && echo "$1: UUID=\"AB\" TYPE=\"exfat\"" || printf '%s\n' '/dev/mmcblk0p5: UUID="AB" TYPE="exfat"' '/dev/loop0: UUID="1" TYPE="squashfs"'
+X
+printf '#!/bin/sh\n[ "$1" = prefix ] && echo /dev/mmcblk0p || echo /dev/mmcblk0p5\n' > /tmp/b/knulli-part
+printf '#!/bin/sh\necho "$3 $4" >> /tmp/picked\n' > /tmp/b/knulli-mount; chmod +x /tmp/b/*
+printf 'sharedevice=ANYEXTERNAL\nsharewait=1\n' > /boot/knulli-boot.conf; PATH=/tmp/b:$PATH sh /etc/init.d/S11share start > /dev/null 2>&1
+is "storage: without a USB drive it uses the card" "[ \"\$(cat /tmp/picked)\" = '/dev/mmcblk0p5 /userdata' ]"
+# The check on the menu, with Knulli's own launcher and a stand-in menu. A busy menu and a slow set-up are left alone.
+printf '#!/bin/sh\necho screen\n' > /usr/bin/knulli-resolution; printf '#!/bin/sh\nexit 0\n' > /usr/bin/knulli-switch-screen-checker; cp /bin/dash /usr/bin/emulationstation
+printf '#!/bin/sh\necho "$*" > /tmp/shown\n' > /usr/bin/progressbar; rm -f /tmp/emulationstation.ready /var/run/switch_screen_current; unset LD_LIBRARY_PATH; mkdir -p $U/logs
+sed -i 's#^    SDL_NOMOUSE=1 emulationstation .*#    emulationstation -c "$MENU"#' /usr/bin/emulationstation-standalone
+export NOGGY_SLOW=4 NOGGY_LAST=8 NOGGY_QUIET=8
+/etc/init.d/S10noggycheck start; sleep 14
+is "the check: a slow set-up is left alone" "[ ! -e /tmp/shown ]"
+MENU='while :; do :; done' emulationstation-standalone > /dev/null 2>&1 & sleep 20
+is "the check: a busy menu is left alone" "[ ! -e /tmp/shown ] && [ -e /boot/boot-check.txt ]"
+touch /tmp/emulationstation.ready; sleep 5
+is "the check: no notes stay when the menu was only slow" "[ ! -e /boot/boot-check.txt ]"
+killall -9 emulationstation-standalone; killall -9 emulationstation; rm -f /tmp/emulationstation.ready /var/run/switch_screen_current
+# A menu that keeps quitting: the check says so and leaves notes.
+MENU='exit 1' emulationstation-standalone > /dev/null 2>&1 &
+/etc/init.d/S10noggycheck start
+for i in $(seq 25); do [ -e /tmp/shown ] && break; sleep 2; done
+is "the menu doesn't open: the screen says so, and there are notes" "grep -q \"didn't open\" /tmp/shown && grep -q '^menu: started' /boot/boot-check.txt"
+exit $n

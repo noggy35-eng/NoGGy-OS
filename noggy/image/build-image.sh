@@ -34,13 +34,13 @@ cp -r "$KIT/files/." "$S/"; cp -r "$KIT/configgen/." "$S/$PY/"
 cp -r "$KIT/emulators/ppsspp-newest" "$S/usr/share/noggy/"
 cp -r "$KIT/screen.sh" "$KIT/screen.py" "$KIT/threads.sh" "$KIT/fonts" "$S/usr/share/noggy/card/system/noggy/"
 cp "$KIT/../../roms/ports/NoGGy Report.sh" "$S/usr/share/noggy/card/roms/ports/"
-cp "$HERE/S13noggy" "$S/etc/init.d/"
+cp "$HERE/S10noggycheck" "$HERE/S13noggy" "$S/etc/init.d/"
 cp "$KIT/choices.py" "$S/usr/share/noggy/"
 mkdir -p "$S/usr/bin"; cp "$HERE/noggy-update" "$S/usr/bin/knulli-upgrade"; cp "$HERE/noggy-update" "$S/usr/bin/knulli-update-check"
 # With the console's own Python, as the compiled files only work for the version that made them.
 qemu-aarch64-static -L "$R" "$R/$(cd "$R" && ls usr/bin/python3.[0-9]* | grep -E 'python3\.[0-9]+$' | head -1)" -I -m compileall -q -s "$S" -p / --invalidation-mode checked-hash "$S/$PY" || die "the settings scripts don't compile"
 find "$S" -type d -exec chmod 755 {} +; find "$S" -type f -exec chmod 644 {} +
-chmod 755 "$S"/usr/bin/* "$S"/usr/lib/libretro/*.so "$S"/usr/share/knulli/configgen/scripts/*.sh "$S/etc/init.d/S13noggy" "$S/usr/share/noggy/ppsspp-newest/PPSSPP" "$S"/usr/share/noggy/ppsspp-newest/lib/*.so*
+chmod 755 "$S"/usr/bin/* "$S"/usr/lib/libretro/*.so "$S"/usr/share/knulli/configgen/scripts/*.sh "$S"/etc/init.d/S1?noggy* "$S/usr/share/noggy/ppsspp-newest/PPSSPP" "$S"/usr/share/noggy/ppsspp-newest/lib/*.so*
 echo "$VER" > "$S/usr/share/knulli/noggy.version"
 BASE=$(cat "$R/usr/share/knulli/knulli.version")
 echo "NoGGy OS $VER ($BASE)" > "$S/usr/share/knulli/knulli.version"
@@ -52,6 +52,13 @@ grep -q '^updates.enabled=1' "$C" && grep -q '^system.telemetry=0' "$C" || die "
 # S13noggy has to finish before the menu starts, and the start-up runs most scripts side by side.
 sed -i 's/| \*S12populateshare)/| *S12populateshare | *S13noggy)/' "$R/etc/init.d/rcS"
 grep -q 'S13noggy)' "$R/etc/init.d/rcS" || die "the start-up order has changed"
+
+# "Any external" storage took the first disk that isn't the card, which can be the system file itself: read-only, so the menu
+# couldn't open. Only USB drives count now. Without one, Knulli's own code goes back to the card.
+F=$R/etc/init.d/S11share
+sed -i -e 's/| grep -F TYPE= | grep -F UUID= | grep -vE "^${PARTPREFIX}" |/| grep -E "^\/dev\/sd" | grep -F TYPE= | grep -F UUID= |/' \
+       -e 's/LDEVICE=$(blkid | grep -vE "^${PARTPREFIX}" |/LDEVICE=$(blkid | grep -E "^\/dev\/sd" | grep -F TYPE= | grep -F UUID= |/' "$F"
+[ "$(grep -c 'blkid | grep -E "^/dev/sd"' "$F")" = 2 ] && ! grep -q 'grep -vE' "$F" || die "the storage script has changed"
 
 python3 -I "$HERE/startup/install.py" "$R" "$W/bootlogo.bmp" || die "the start-up screen doesn't fit this release"
 cp "$W/bootlogo.bmp" "$R/usr/share/noggy/"
