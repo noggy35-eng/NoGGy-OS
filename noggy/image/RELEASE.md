@@ -13,7 +13,8 @@ Your games, saves, Wi-Fi and accounts stay.
 
 1. Coming from Knulli, it must be the release of 2026/05/11. Put the card in a computer and open the drive called KNULLI. Copy the file `knulli` from its `boot` folder to your computer. That's your way back.
 2. Download `knulli.update` below and copy it into the same `boot` folder. It needs about 2 GB of free space there.
-3. Eject the card, put it in the console and switch it on. Leave it alone until the menu opens.
+3. Check that the copy has the right size: 1,374,613,504 bytes for 1.4.
+4. Eject both KNULLI and SHARE, put the card in the console and switch it on. Leave it alone until the menu opens.
 
 Coming from Knulli, emulator settings go back to NoGGy's once. Your old ones are kept in `system/noggy`.
 
@@ -25,7 +26,7 @@ Coming from Knulli, emulator settings go back to NoGGy's once. Your old ones are
 3. Put the card in the console and switch it on. The first start takes longer, as it makes room for your games.
 4. Copy your games to `roms` and your BIOS files to `bios` on the drive called SHARE.
 
-If it doesn't start, put your old card back in. Nothing is written to the console itself.
+If it doesn't start, put your old card back in. Nothing is written to the console itself. There's more help in the [README](https://github.com/noggy35-eng/NoGGy-OS#if-something-goes-wrong).
 
 ### Later updates
 From 1.3 on: **Start > Updates & Downloads > Start Update**, with Wi-Fi on. Set **Update Type** to alpha to get test versions too.

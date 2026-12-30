@@ -38,7 +38,7 @@ NoGGy OS is a faster, simpler system for the **original TrimUI Smart Pro** (Allw
 
 **The PSP emulator:** `noggy/ppsspp/build.sh`, then replace `<work>/cores/ppsspp-newest`. `muos-changes.sh` shows what's new in muOS.
 
-**The image:** raise `noggy/image/version.txt`, update `noggy/image/RELEASE.md`, push, then start the build with
+**The image:** raise `noggy/image/version.txt`, update `noggy/image/RELEASE.md` (the size of `knulli.update` is in there and in `README.md`), push, then start the build with
 `gh api -X POST repos/noggy35-eng/NoGGy-OS/actions/workflows/noggy-os.yml/dispatches -f ref=main`. It takes about 15 minutes and publishes a prerelease with `knulli.update`, the image and checksums.
 
 **Releasing:** consoles on 1.3 or later get updates from the releases (`noggy/image/noggy-update`). A prerelease is only offered to consoles with Update Type set to alpha, like the owner's. **Only when the owner has tried it and it's good**, take the prerelease mark off: that offers it to everyone. If a version ever needs a new kernel or start-up partition, leave `knulli.update` out of the release, because the updater only replaces the system file.

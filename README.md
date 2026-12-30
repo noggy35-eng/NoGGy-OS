@@ -46,7 +46,7 @@ NoGGy OS is new. Versions marked "Pre-release" are still being tested, on one Tr
 
 ## How it runs so far
 
-On a real Smart Pro:
+On a real Smart Pro, with versions before 1.4. The emulators and their settings are the same in 1.4, but games haven't been tested on it yet:
 
 | Game | Result |
 |---|---|
@@ -71,6 +71,9 @@ The console gets warm at these speeds: a long PSP drive reached 77 °C inside. I
 
 - **It won't start:** put your old card back in, or copy your saved `knulli` file back as described under Releases. Nothing is written to the console itself.
 - **It freezes on the first start:** wait 5 minutes, hold the power button for 12 seconds, and try again.
+- **It stays on the first picture:** the copy may be damaged. Put the card in a computer and look at `knulli` in the `boot` folder on KNULLI: for 1.4 it should be exactly 1,374,613,504 bytes. If it isn't, copy `knulli.update` again, and eject both KNULLI and SHARE before you take the card out.
+- **It stays on "Loading...":** open `knulli-boot.conf` on the KNULLI drive in a text editor. If it says `sharedevice=ANYEXTERNAL` and you don't use a USB drive for your games, change that to `sharedevice=INTERNAL`. In the menu this is **Storage Device**. "Internal" means the SD card.
+- **The menu still has its old look:** a card that was already in use can keep its theme. Choose ours under **Start > User Interface Settings > Theme Set**.
 
 ## For developers
 
