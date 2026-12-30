@@ -83,15 +83,15 @@ If the card won't eject, the attached folder may be holding it: the owner closes
   - With the good copy it stayed on "Loading...", with green lights and nothing new written on SHARE. `knulli-boot.conf` on KNULLI said `sharedevice=ANYEXTERNAL` (Storage Device in the menu; we don't know who or what chose it). Then `S11share` takes the first storage that isn't on the card. The internal memory is off in our device tree, so most likely that was the system file itself (squashfs on a loop device), read-only. Set back to `INTERNAL` on 2026-12-30, and **1.4 has started on the console since then**: the menu opens, the games are there, and our theme works.
   - The card had `es-theme-art-book-next` as its theme. The owner chose ours in the menu, and likes it.
   - Still to hear: how games run (PSP too), sound, buttons, saving, and a second start.
-- **1.5** (published as an official release on 2026-12-30; the published file passed all 25 checks of `boot-test.sh`. The owner installed it over Wi-Fi the same day, from 1.4 and over a phone hotspot: it starts, quickly, and the menu says 1.5. Still to hear: how games run): the start-up screen says what it's doing, `S10noggycheck` watches whether the menu opens and leaves `boot-check.txt` on KNULLI (it must never stop a healthy menu: `test/in-console.sh` has a busy menu and a slow set-up for that; a short sleep during start-up was only tested by hand), and "any external" storage only takes USB drives. With the read-only system file as storage, the menu program quits after a few seconds and is started again forever; that was the endless "Loading...".
+- **1.5** (published as an official release on 2026-12-30; the published file passed all 25 checks of `boot-test.sh`. The owner installed it over Wi-Fi the same day, from 1.4 and over a phone hotspot: it starts, quickly, and the menu says 1.5. The first games "worked perfect"; which ones isn't known yet. The flashed image also starts on a new card: written with balenaEtcher, it made room, set up and opened the menu): the start-up screen says what it's doing, `S10noggycheck` watches whether the menu opens and leaves `boot-check.txt` on KNULLI (it must never stop a healthy menu: `test/in-console.sh` has a busy menu and a slow set-up for that; a short sleep during start-up was only tested by hand), and "any external" storage only takes USB drives. With the read-only system file as storage, the menu program quits after a few seconds and is started again forever; that was the endless "Loading...".
 - The Wi-Fi updater works on the real console (1.4 to 1.5).
 - All of these have the same emulators in the menus and the same settings.
 - NoGGy OS is only for the original Smart Pro, by the owner's choice. Other devices may come later.
 
 Next:
 1. Hear how 1.4 runs on the owner's console, and fix whatever it shows up. Then compare frame rates with official Knulli in 3 or 4 games, for the table in `README.md`. Only publish measured numbers.
-2. The flashed image has never been tried on a real card. Do that before calling it finished.
-3. When both are good, take the prerelease mark off, and update `README.md` and `RELEASE.md`.
+2. Done on 2026-12-30: the flashed image starts on a new card (1.5).
+3. When games are tested properly, take the alpha warning out of `README.md` and `RELEASE.md`.
 4. Then offer to remove the old copies in the computer's temp folder (`noggy-os-11`, `noggy-os-12`, `noggy-os-14`, `noggy-before-os`, `emudrop-card-7`, `EmuDrop-old-backup`). Until then they're the way back.
 5. The YouTube player still needs a test on the console.
 
