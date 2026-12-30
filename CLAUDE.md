@@ -89,7 +89,7 @@ If the card won't eject, the attached folder may be holding it: the owner closes
 - NoGGy OS is only for the original Smart Pro, by the owner's choice. Other devices may come later.
 
 Next:
-1. Hear how 1.4 runs on the owner's console, and fix whatever it shows up. Then compare frame rates with official Knulli in 3 or 4 games, for the table in `README.md`. Only publish measured numbers.
+1. Hear how 1.5 runs on the owner's console, and fix whatever it shows up. The owner doesn't want a frame rate comparison with official Knulli (2026-12-30), so don't suggest it again. Only publish measured numbers.
 2. Done on 2026-12-30: the flashed image starts on a new card (1.5).
 3. When games are tested properly, take the alpha warning out of `README.md` and `RELEASE.md`.
 4. Then offer to remove the old copies in the computer's temp folder (`noggy-os-11`, `noggy-os-12`, `noggy-os-14`, `noggy-before-os`, `emudrop-card-7`, `EmuDrop-old-backup`). Until then they're the way back.
