@@ -1,6 +1,6 @@
 # NoGGy OS for the TrimUI Smart Pro
 
-> ⚠️ **In alpha testing. It may not run.** NoGGy OS 1.5 runs on one real console so far, as an update and on a new card. Games are still being tested. Keep a copy of your card if you try it.
+> ⚠️ **In alpha testing. It may not run.** NoGGy OS 1.5 runs on one real console so far, as an update and on a new card. The first games ran well on it, and more are still being tested. Keep a copy of your card if you try it.
 
 A faster, simpler system made for one console: the original **TrimUI Smart Pro**, built on [Knulli](https://knulli.org).
 
@@ -46,7 +46,7 @@ NoGGy OS is new. Versions marked "Pre-release" are still being tested, on one Tr
 
 ## How it runs so far
 
-On a real Smart Pro, with versions before 1.4. The emulators and their settings are the same in 1.4, but games haven't been tested on it yet:
+On a real Smart Pro. The first games on 1.5 ran well too. The games in this list were tested on versions before 1.4, with the same emulators and settings:
 
 | Game | Result |
 |---|---|
@@ -69,7 +69,7 @@ The console gets warm at these speeds: a long PSP drive reached 77 °C inside. I
 
 ## If something goes wrong
 
-- **It won't start:** put your old card back in, or copy your saved `knulli` file back as described under Releases. Nothing is written to the console itself.
+- **It won't start:** put your old card back in, or copy your saved `knulli` file back as described under Releases. NoGGy OS 1.5 doesn't write anything to the console itself.
 - **It freezes on the first start:** wait 5 minutes, hold the power button for 12 seconds, and try again.
 - **It stays on the first picture:** the copy may be damaged. Put the card in a computer and look at `knulli` in the `boot` folder on KNULLI: it should have exactly the size given on the release page (1,374,613,504 bytes for 1.4). If it isn't, copy `knulli.update` again, and eject both KNULLI and SHARE before you take the card out.
 - **It says that the menu didn't open (from 1.5):** hold the power button until it's off, and put the card in a computer. `boot-check.txt` on the KNULLI drive says how far it got. You can attach that file to an [issue](https://github.com/noggy35-eng/NoGGy-OS/issues) here. Read it first, as it can have names of games in it.
@@ -97,6 +97,6 @@ Everything else works as described in Knulli's own [documentation](https://knull
 - [PPSSPP](https://github.com/hrydgard/ppsspp), [Flycast](https://github.com/flyinghead/flycast) and its [Xtreme version](https://github.com/metallic77/flycast), [PCSX ReARMed](https://github.com/libretro/pcsx_rearmed) and the teams behind all the other emulators
 - Made with help from [Claude Code](https://claude.com/claude-code)
 
-NoGGy is a free fan project. It isn't made by or connected to Knulli, TrimUI or any console maker, so please don't ask the Knulli team for help with it. No games or BIOS files are included.
+NoGGy is a free fan project. It isn't made by or connected to Knulli, TrimUI or any console maker, so please don't ask them for help with it. No games or BIOS files are included.
 
 Licences are the same as Knulli's: see [COPYING](COPYING) and the licence of each package. The parts from muOS are GPL version 3.
