@@ -9,6 +9,7 @@ NoGGy OS is a faster, simpler system for the **original TrimUI Smart Pro** (Allw
 - Check GitHub before building something, as it may already exist. If something is better than ours, use it and drop ours. muOS (`MustardOS/roux`) and PPSSPP are the first places to look.
 - Their SD card can be changed directly when it's in their computer. No spare card is needed.
 - Never touch games, saves, cheats or BIOS files. If you see passwords in settings files, ignore them: don't repeat, store or publish them.
+- The owner doesn't care about losing saves, so don't remind them to back up. Losing the games and ROMs would be a pain, so be careful with anything that could wipe the SHARE drive.
 - Nothing private in this repository: no passwords, email addresses, games or BIOS files.
 - Don't open pull requests or tag people in the original projects. The owner sends those.
 - Keep Pygame and PortMaster in the system, because EmuDrop needs Pygame.
@@ -38,10 +39,10 @@ NoGGy OS is a faster, simpler system for the **original TrimUI Smart Pro** (Allw
 
 **The PSP emulator:** `noggy/ppsspp/build.sh`, then replace `<work>/cores/ppsspp-newest`. `muos-changes.sh` shows what's new in muOS.
 
-**The image:** raise `noggy/image/version.txt`, update `noggy/image/RELEASE.md` (the size of `knulli.update` is in there and in `README.md`), push, then start the build with
-`gh api -X POST repos/noggy35-eng/NoGGy-OS/actions/workflows/noggy-os.yml/dispatches -f ref=main`. It takes about 15 minutes and publishes a prerelease with `knulli.update`, the image and checksums.
+**The image:** raise `noggy/image/version.txt`, update `noggy/image/RELEASE.md` (the build fills in `@SIZE@`), push, then start the build with
+`gh api -X POST repos/noggy35-eng/NoGGy-OS/actions/workflows/noggy-os.yml/dispatches -f ref=main`. It takes about 15 minutes and publishes a prerelease (add `-F 'inputs[official]=true'` for an official release) with `knulli.update`, the image and checksums.
 
-**Releasing:** consoles on 1.3 or later get updates from the releases (`noggy/image/noggy-update`). A prerelease is only offered to consoles with Update Type set to alpha, like the owner's. **Only when the owner has tried it and it's good**, take the prerelease mark off: that offers it to everyone. If a version ever needs a new kernel or start-up partition, leave `knulli.update` out of the release, because the updater only replaces the system file.
+**Releasing:** consoles on 1.3 or later get updates from the releases (`noggy/image/noggy-update`). A prerelease is only offered to consoles with Update Type set to alpha, like the owner's. **Only when the owner has tried it and it's good**, take the prerelease mark off: that offers it to everyone. (1.5 went out as official before that, because the owner asked for it on 2026-12-30.) If a version ever needs a new kernel or start-up partition, leave `knulli.update` out of the release, because the updater only replaces the system file.
 
 **Tests on a PC:** `noggy/image/test/boot-test.sh` (starts parts of the built system) and `theme-test.sh` (pictures of the theme). They can't test speed, graphics, sound or buttons. Only the console can.
 
@@ -82,7 +83,8 @@ If the card won't eject, the attached folder may be holding it: the owner closes
   - With the good copy it stayed on "Loading...", with green lights and nothing new written on SHARE. `knulli-boot.conf` on KNULLI said `sharedevice=ANYEXTERNAL` (Storage Device in the menu; we don't know who or what chose it). Then `S11share` takes the first storage that isn't on the card. The internal memory is off in our device tree, so most likely that was the system file itself (squashfs on a loop device), read-only. Set back to `INTERNAL` on 2026-12-30, and **1.4 has started on the console since then**: the menu opens, the games are there, and our theme works.
   - The card had `es-theme-art-book-next` as its theme. The owner chose ours in the menu, and likes it.
   - Still to hear: how games run (PSP too), sound, buttons, saving, and a second start.
-- The Wi-Fi updater gets its first real test with the version after 1.4.
+- **1.5** (made on 2026-12-30, not started on the console yet): the start-up screen says what it's doing, `S10noggycheck` watches whether the menu opens and leaves `boot-check.txt` on KNULLI (it must never stop a healthy menu: `test/in-console.sh` has a busy menu and a slow set-up for that; a short sleep during start-up was only tested by hand), and "any external" storage only takes USB drives. With the read-only system file as storage, the menu program quits after a few seconds and is started again forever; that was the endless "Loading...".
+- The Wi-Fi updater gets its first real test with 1.5.
 - All of these have the same emulators in the menus and the same settings.
 - NoGGy OS is only for the original Smart Pro, by the owner's choice. Other devices may come later.
 
@@ -92,8 +94,6 @@ Next:
 3. When both are good, take the prerelease mark off, and update `README.md` and `RELEASE.md`.
 4. Then offer to remove the old copies in the computer's temp folder (`noggy-os-11`, `noggy-os-12`, `noggy-os-14`, `noggy-before-os`, `emudrop-card-7`, `EmuDrop-old-backup`). Until then they're the way back.
 5. The YouTube player still needs a test on the console.
-
-For 1.5, agreed with the owner: the start-up screen says what's going on (first setup, SD card, opening the menu, "taking longer than usual"), and saves notes like `test/boot-custom.sh` if the menu doesn't open. Also: if `sharedevice=ANYEXTERNAL` finds no USB drive, use the card's own SHARE.
 
 Ideas: optional emulators as downloads on the console, starting with the ones `slim.py` removes (the owner's idea; emulators only, with their licences and source links, never games or BIOS files). Only if asked: a sharpening filter for PSP games, and a regular check for new muOS speed-ups.
 

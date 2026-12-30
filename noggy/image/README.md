@@ -25,6 +25,7 @@ How it differs from the drag-and-drop version:
 |---|---|
 | `startup.png` | The picture |
 | `startup.cpp`, `build.sh` | The program that shows it while Linux starts. `progressbar` is the finished program |
+| `../S10noggycheck` | Watches whether the menu opens. If not, it says so on the screen and leaves `boot-check.txt` on the KNULLI drive |
 | `install.py` | Puts all of it in the system, the boot logo and the menu's load screen. Used by `build-image.sh` |
 | `art` | Draws the picture: run `visor.py` in an empty folder. The soldier and town are original drawings |
 

@@ -1,6 +1,6 @@
 # NoGGy OS for the TrimUI Smart Pro
 
-> ⚠️ **In alpha testing. It may not run.** NoGGy OS 1.4 has started on one real console so far, and games are still being tested. Keep a copy of your card if you try it.
+> ⚠️ **In alpha testing. It may not run.** NoGGy OS 1.4 has started on one real console so far, and games are still being tested. 1.5 is newer and has only been tested on a computer yet. Keep a copy of your card if you try it.
 
 A faster, simpler system made for one console: the original **TrimUI Smart Pro**, built on [Knulli](https://knulli.org).
 
@@ -38,7 +38,7 @@ NoGGy OS is new. Versions marked "Pre-release" are still being tested, on one Tr
 - What this console can't use is taken out: other emulators, a second big theme, and files for other devices. That is 1.8 GB less, and a download about 30% smaller. Your games stay on the card.
 
 **Extras**
-- Its own start-up screen and matching theme.
+- Its own start-up screen, which says what the console is doing, and a matching theme.
 - Updates over Wi-Fi from this page.
 - NoGGy Report, and a log for each of the last 20 games, which show how fast and how warm the console really ran.
 - An optional [YouTube player](noggy/download/README.md#youtube-add-on) for Ports. Not tested on a real console yet.
@@ -71,8 +71,9 @@ The console gets warm at these speeds: a long PSP drive reached 77 °C inside. I
 
 - **It won't start:** put your old card back in, or copy your saved `knulli` file back as described under Releases. Nothing is written to the console itself.
 - **It freezes on the first start:** wait 5 minutes, hold the power button for 12 seconds, and try again.
-- **It stays on the first picture:** the copy may be damaged. Put the card in a computer and look at `knulli` in the `boot` folder on KNULLI: for 1.4 it should be exactly 1,374,613,504 bytes. If it isn't, copy `knulli.update` again, and eject both KNULLI and SHARE before you take the card out.
-- **It stays on "Loading...":** open `knulli-boot.conf` on the KNULLI drive in a text editor. If it says `sharedevice=ANYEXTERNAL` and you don't use a USB drive for your games, change that to `sharedevice=INTERNAL`. In the menu this is **Storage Device**. "Internal" means the SD card.
+- **It stays on the first picture:** the copy may be damaged. Put the card in a computer and look at `knulli` in the `boot` folder on KNULLI: it should have exactly the size given on the release page (1,374,613,504 bytes for 1.4). If it isn't, copy `knulli.update` again, and eject both KNULLI and SHARE before you take the card out.
+- **It says that the menu didn't open (from 1.5):** hold the power button until it's off, and put the card in a computer. `boot-check.txt` on the KNULLI drive says how far it got. You can attach that file to an [issue](https://github.com/noggy35-eng/NoGGy-OS/issues) here. Read it first, as it can have names of games in it.
+- **1.4 stays on "Loading...":** open `knulli-boot.conf` on the KNULLI drive in a text editor. If it says `sharedevice=ANYEXTERNAL` and you don't use a USB drive for your games, change that to `sharedevice=INTERNAL`. In the menu this is **Storage Device**. "Internal" means the SD card.
 - **The menu still has its old look:** a card that was already in use can keep its theme. Choose ours under **Start > User Interface Settings > Theme Set**.
 
 ## For developers

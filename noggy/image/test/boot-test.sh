@@ -9,10 +9,11 @@ trap 'umount -R "$T/n" 2>/dev/null || true; umount "$T/o" 2>/dev/null || true; u
 mount -o loop,ro "$IMG" "$T/o" 2>/dev/null || { rmdir "$T/o"; unsquashfs -q -n -d "$T/o" "$IMG"; }
 mkdir "$T/s"; mount -t tmpfs tmpfs "$T/s"; mkdir "$T/s"/{u,w}
 mount -t overlay overlay -o "lowerdir=$T/o,upperdir=$T/s/u,workdir=$T/s/w" "$T/n"
-mount -t tmpfs tmpfs "$T/n/userdata"; mount -t tmpfs tmpfs "$T/n/tmp"; mount --bind /dev "$T/n/dev"; mount -t proc proc "$T/n/proc"
+mount -t tmpfs tmpfs "$T/n/userdata"; mount -t tmpfs tmpfs "$T/n/tmp"; mount --bind /dev "$T/n/dev"
 # The console's SDL only draws on the console's own chip, so borrow one that can draw nowhere.
 mkdir "$T/n/userdata/sdl"; curl -sfL --retry 3 -o "$T/sdl.whl" "$SDL"; unzip -qj "$T/sdl.whl" '*libSDL2-2.0.so*' -d "$T/n/userdata/sdl"
 mount -t tmpfs tmpfs "$T/n/boot"; mkdir "$T/n/boot/boot"; echo trimui-smart-pro > "$T/n/boot/boot/knulli.board"
 printf '%s\n' '[metadata]' 'version="NoGGy OS 0 (scarab 2026/05/11 21:44)"' '[partitions]' 'rootfs.squashfs_md5=0' 'rootfs.squashfs_size=0' 'boot.img_md5=1' > "$T/n/boot/boot/firmware.sig"
 cp "$(dirname "$(realpath "$0")")"/{in-console.sh,fake-github.py} "$T/n/userdata/sdl/"
-timeout 100 chroot "$T/n" /bin/sh /userdata/sdl/in-console.sh
+# In a process space of its own, so that nothing keeps running and the tests can only stop their own programs.
+timeout 200 unshare -pf --kill-child --mount-proc="$T/n/proc" chroot "$T/n" /bin/sh /userdata/sdl/in-console.sh
