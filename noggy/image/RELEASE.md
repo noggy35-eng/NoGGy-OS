@@ -1,4 +1,4 @@
-> ⚠️ **In alpha testing. It may not run.** NoGGy OS 1.4 doesn't start properly on our test console yet, and we're working on it. Keep a copy of your card if you try it.
+> ⚠️ **In alpha testing. It may not run.** NoGGy OS 1.4 has started on one real console so far, and games are still being tested. Keep a copy of your card if you try it.
 
 **NoGGy OS for the original TrimUI Smart Pro.** This is Knulli (scarab, 2026/05/11) with NoGGy built in: faster emulator settings, PPSSPP 2 for PSP, 79 systems in the menus, and its own start-up screen and theme. **It only works on the original TrimUI Smart Pro**, not on the Smart Pro S, the Brick or anything else.
 
