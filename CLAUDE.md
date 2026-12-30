@@ -77,8 +77,10 @@ If the card won't eject, the attached folder may be holding it: the owner closes
 - The plan since 2026-12-29: one NoGGy OS. New cards get the image, and Knulli cards get one file. The drag-and-drop kit is only a building block now.
 - **1.1** runs on the real console. It froze once, on the very first start, and never since. The cause isn't proven.
 - **1.2** and **1.3** were never started on the console. 1.3 added the Wi-Fi updater and the move from official Knulli.
-- **1.4** is 1.8 GB smaller (`noggy/image/slim.py`) and has everything from 1.2 and 1.3, such as the still start-up picture and the matching theme. It is the first release in this repository. On 2026-12-30 it was copied to the owner's card over 1.1, with the new theme and Update Type alpha set. The first copy didn't start: it stayed on the NoGGy OS picture, without the menu's orange bar. On 2026-12-30 `boot/knulli` on the card turned out to be damaged (1,309,192,192 bytes instead of 1,374,613,504, wrong SHA256), and `os-version` on SHARE still said 1.1. Windows had logged disk controller errors (event 11) around the time of the copy, so the card, reader or USB port may be bad. A fresh copy was checked again after taking the card out and putting it back, and is on the card as `boot/noggy-copying.tmp`. It still has to be renamed to `boot/knulli.update`: check the card, or ask. **Not started yet with the good copy.** The published file is fine.
-  - If it still doesn't start, use `noggy/image/test/boot-custom.sh`, which notes where the start gets stuck.
+- **1.4** is 1.8 GB smaller (`noggy/image/slim.py`) and has everything from 1.2 and 1.3, such as the still start-up picture and the matching theme. It is the first release in this repository. On 2026-12-30 it was copied to the owner's card over 1.1, with the new theme and Update Type alpha set. It didn't start for two reasons, both on the card and not in the published file:
+  - The first copy of `boot/knulli` was damaged (65 MB short). Windows logged disk controller errors (event 11) around the time, so the card, reader or USB port may be bad. A good copy is on the card since 2026-12-30, checked before and after a start on the console.
+  - With the good copy it stayed on "Loading...", with green lights and nothing new written on SHARE. `knulli-boot.conf` on KNULLI said `sharedevice=ANYEXTERNAL` (Storage Device in the menu; we don't know who or what chose it). Then `S11share` takes the first storage that isn't on the card. The internal memory is off in our device tree, so most likely that was the system file itself (squashfs on a loop device), read-only. Set back to `INTERNAL` on 2026-12-30. **Not started since. Ask how it went.**
+  - The card had `es-theme-art-book-next` as its theme, not ours.
 - The Wi-Fi updater gets its first real test with the version after 1.4.
 - All of these have the same emulators in the menus and the same settings.
 - NoGGy OS is only for the original Smart Pro, by the owner's choice. Other devices may come later.
@@ -89,6 +91,8 @@ Next:
 3. When both are good, take the prerelease mark off, and update `README.md` and `RELEASE.md`.
 4. Then offer to remove the old copies in the computer's temp folder (`noggy-os-11`, `noggy-os-12`, `noggy-os-14`, `noggy-before-os`, `emudrop-card-7`, `EmuDrop-old-backup`). Until then they're the way back.
 5. The YouTube player still needs a test on the console.
+
+For 1.5, agreed with the owner: the start-up screen says what's going on (first setup, SD card, opening the menu, "taking longer than usual"), and saves notes like `test/boot-custom.sh` if the menu doesn't open. Also: if `sharedevice=ANYEXTERNAL` finds no USB drive, use the card's own SHARE.
 
 Ideas: optional emulators as downloads on the console, starting with the ones `slim.py` removes (the owner's idea; emulators only, with their licences and source links, never games or BIOS files). Only if asked: a sharpening filter for PSP games, and a regular check for new muOS speed-ups.
 
