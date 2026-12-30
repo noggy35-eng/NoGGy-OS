@@ -53,7 +53,7 @@ Use the computer tools: `list_computer_folders`, then `request_computer_folder` 
 2. Look at the card first: `boot/knulli` must exist, with about 2 GB free.
 3. Copy it to KNULLI as `boot/noggy-copying.tmp` and check the SHA256 again on the card.
 4. In `boot/firmware.sig`, set `version`, `rootfs.squashfs_md5` (lower case) and `rootfs.squashfs_size`.
-5. Rename the copy to `boot/knulli.update`, and flush both drives with `Write-VolumeCache`.
+5. Flush with `Write-VolumeCache`, have the owner eject the card and put it back in, and check the SHA256 once more: Windows can check from its own memory instead of the card. Then rename the copy to `boot/knulli.update`, and flush both drives.
 6. If the start-up picture changed, replace `bootlogo.bmp` on KNULLI. `startup/install.py` makes it, and it must stay exactly 3,686,538 bytes.
 
 The next start swaps the new system in. The old overlay is kept as `boot/overlay.old`. An existing card keeps its chosen theme: `ThemeSet` in `system/configs/emulationstation/es_settings.cfg` on SHARE.
@@ -77,10 +77,8 @@ If the card won't eject, the attached folder may be holding it: the owner closes
 - The plan since 2026-12-29: one NoGGy OS. New cards get the image, and Knulli cards get one file. The drag-and-drop kit is only a building block now.
 - **1.1** runs on the real console. It froze once, on the very first start, and never since. The cause isn't proven.
 - **1.2** and **1.3** were never started on the console. 1.3 added the Wi-Fi updater and the move from official Knulli.
-- **1.4** is 1.8 GB smaller (`noggy/image/slim.py`) and has everything from 1.2 and 1.3, such as the still start-up picture and the matching theme. It is the first release in this repository. On 2026-12-30 it was copied to the owner's card over 1.1, with the new theme and Update Type alpha set. **It doesn't start:** three starts on the owner's console on 2026-12-29, and it stays on the NoGGy OS picture. The menu's orange bar never appears. The cause isn't known. Not known either: whether "Loading..." shows under the picture.
-  - Works on a PC, with the published file: `S13noggy` on a card that had 1.1, and the console's own menu program with our theme, up to "ready" (with a pretend graphics library that draws nothing). `slim.py` took out nothing that the start-up uses, as far as we could find.
-  - Not ruled out: the start-up program (`startup/progressbar`) on the real screen chip, which was rewritten after 1.1 and never ran on the console, or the copy on the card.
-  - Next: `noggy/image/test/boot-custom.sh` on the card notes where the start gets stuck. No notes at all means it's stuck before Linux's start-up steps. Don't call a fix working before the console has started with it.
+- **1.4** is 1.8 GB smaller (`noggy/image/slim.py`) and has everything from 1.2 and 1.3, such as the still start-up picture and the matching theme. It is the first release in this repository. On 2026-12-30 it was copied to the owner's card over 1.1, with the new theme and Update Type alpha set. The first copy didn't start: it stayed on the NoGGy OS picture, without the menu's orange bar. On 2026-12-30 `boot/knulli` on the card turned out to be damaged (1,309,192,192 bytes instead of 1,374,613,504, wrong SHA256), and `os-version` on SHARE still said 1.1. Windows had logged disk controller errors (event 11) around the time of the copy, so the card, reader or USB port may be bad. A fresh copy was checked again after taking the card out and putting it back, and is ready as `boot/knulli.update`. **Not started yet with the good copy. Ask how it went.** The published file is fine.
+  - If it still doesn't start, use `noggy/image/test/boot-custom.sh`, which notes where the start gets stuck.
 - The Wi-Fi updater gets its first real test with the version after 1.4.
 - All of these have the same emulators in the menus and the same settings.
 - NoGGy OS is only for the original Smart Pro, by the owner's choice. Other devices may come later.
