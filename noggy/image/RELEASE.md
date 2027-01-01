@@ -1,5 +1,3 @@
-> ⚠️ **In alpha testing. It may not run.** NoGGy OS 1.5 runs on one real console so far, as an update and on a new card. Games are still being tested. Keep a copy of your card if you try it.
-
 **NoGGy OS for the original TrimUI Smart Pro.** This is Knulli (scarab, 2026/05/11) with NoGGy built in: faster emulator settings, PPSSPP 2 for PSP, 79 systems in the menus, and its own start-up screen and theme. **It only works on the original TrimUI Smart Pro**, not on the Smart Pro S, the Brick or anything else.
 
 **New in 1.5:** the start-up screen says what it's doing, such as "Setting up NoGGy OS 1.5. This only happens once...". If the menu can't open, the screen says so after a few minutes and leaves notes in `boot-check.txt` on the KNULLI drive. **Storage Device** set to "Any external" no longer stops the menu from opening when no USB drive is plugged in: it uses the SD card then.

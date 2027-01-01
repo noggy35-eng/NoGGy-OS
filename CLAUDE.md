@@ -91,7 +91,7 @@ If the card won't eject, the attached folder may be holding it: the owner closes
 Next:
 1. Hear how 1.5 runs on the owner's console, and fix whatever it shows up. The owner doesn't want a frame rate comparison with official Knulli (2026-12-30), so don't suggest it again. Only publish measured numbers.
 2. Done on 2026-12-30: the flashed image starts on a new card (1.5).
-3. The owner took the alpha warning out of `README.md` on 2026-12-31. It's still in `RELEASE.md`.
+3. The alpha warning is out of `README.md` and `RELEASE.md`. It's still on the 1.5 release page, which the owner edits.
 4. Then offer to remove the old copies in the computer's temp folder (`noggy-os-11`, `noggy-os-12`, `noggy-os-14`, `noggy-before-os`, `emudrop-card-7`, `EmuDrop-old-backup`). Until then they're the way back.
 5. The YouTube player still needs a test on the console.
 
